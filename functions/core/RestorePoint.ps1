@@ -1,9 +1,20 @@
 $script:ZRestorePointDone = $false
 
+function Get-ZRestorePoint {
+    # Newest first. Needs admin; returns nothing otherwise.
+    @(Get-CimInstance -Namespace root/default -ClassName SystemRestore -ErrorAction SilentlyContinue | ForEach-Object {
+            [pscustomobject]@{
+                Description = $_.Description
+                Date        = [Management.ManagementDateTimeConverter]::ToDateTime($_.CreationTime)
+            }
+        } | Sort-Object Date -Descending)
+}
+
 function New-ZRestorePoint {
     # Returns $true if a restore point exists for this session. Uses CIM because Checkpoint-Computer is gone in PS 7.
-    param([string]$Description = 'Zenith Optimization')
-    if ($script:ZRestorePointDone) { return $true }
+    # -Force: create one even if this session already has one (button on the Log page).
+    param([string]$Description = 'Zenith Optimization', [switch]$Force)
+    if ($script:ZRestorePointDone -and -not $Force) { return $true }
 
     # Windows silently skips a new point if one was made in the last 24 h; lift that only for this call.
     $key = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore'

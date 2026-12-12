@@ -51,7 +51,7 @@ function Initialize-ZdebloatPage {
     if ($null -eq $script:ZInstalledAppx -and -not $script:ZBusy) {
         Set-ZBusy $true
         $Page.FindName('ScanText').Visibility = 'Visible'
-        [void](Start-ZJob -Command 'Get-ZInstalledAppxName' -OnComplete {
+        [void](Start-ZJob -Command 'Get-ZInstalledAppxName' -Context @{ Quiet = $true } -OnComplete {
                 Set-ZBusy $false
                 $script:ZInstalledAppx = @($args[0]) + '#scanned'
                 if ($script:ZCurrentPage -eq 'debloat') { Show-ZPage 'debloat' }

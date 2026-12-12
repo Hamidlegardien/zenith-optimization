@@ -75,7 +75,7 @@ function Initialize-ZtoolsPage {
     Update-ZLicensePanel
     if (-not $script:ZLicense -and -not $script:ZBusy) {
         Set-ZBusy $true
-        [void](Start-ZJob -Command 'Get-ZLicenseInfo' -OnComplete {
+        [void](Start-ZJob -Command 'Get-ZLicenseInfo' -Context @{ Quiet = $true } -OnComplete {
                 Set-ZBusy $false
                 $script:ZLicense = $args[0]
                 if ($script:ZCurrentPage -eq 'tools') { Update-ZLicensePanel }
@@ -98,7 +98,7 @@ function Update-ZLicensePanel {
 function Invoke-ZCleanMeasure {
     if ($script:ZBusy) { return }
     Set-ZBusy $true
-    [void](Start-ZJob -Command 'Measure-ZCleanup' -OnComplete {
+    [void](Start-ZJob -Command 'Measure-ZCleanup' -Context @{ Quiet = $true } -OnComplete {
             Set-ZBusy $false
             foreach ($r in @($args[0])) { if ($r) { $script:ZCleanSizes[$r.Id] = $r.Bytes } }
             Show-ZPage 'tools'

@@ -112,7 +112,7 @@ function Invoke-ZCustomDnsServer {
 function Invoke-ZDnsTest {
     if ($script:ZBusy) { return }
     Set-ZBusy $true
-    [void](Start-ZJob -Command 'Measure-ZDnsLatency' -OnComplete {
+    [void](Start-ZJob -Command 'Measure-ZDnsLatency' -Context @{ Quiet = $true } -OnComplete {
             Set-ZBusy $false
             foreach ($r in @($args[0])) { if ($r) { $script:ZDnsLatency[$r.Id] = $r.Ms } }
             Show-ZPage 'network'

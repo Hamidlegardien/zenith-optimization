@@ -1,0 +1,22 @@
+<!-- Log page (functions/ui/LogPage.ps1): live log, sessions to undo, restore points. -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <WrapPanel Margin="0,0,0,8">
+    <Button x:Name="RefreshButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="log.refresh"/></Button>
+    <Button x:Name="OpenLogsButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="log.openFolder"/></Button>
+  </WrapPanel>
+  <TextBox x:Name="LogBox" Height="240" IsReadOnly="True" FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight"
+           VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Padding="8" Margin="0,0,0,16"
+           Background="{DynamicResource Surface}" Foreground="{DynamicResource Text}" BorderBrush="{DynamicResource Border}"/>
+
+  <TextBlock Tag="log.sessions" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+  <TextBlock Tag="log.sessionsHelp" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,8"/>
+  <StackPanel x:Name="SessionList" Margin="0,0,0,16"/>
+
+  <TextBlock Tag="log.restorePoints" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+  <WrapPanel Margin="0,0,0,8">
+    <Button x:Name="CreateRpButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="log.createRp"/></Button>
+    <Button x:Name="OpenRestoreButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="log.openRestore"/></Button>
+  </WrapPanel>
+  <StackPanel x:Name="RpList"/>
+</StackPanel>

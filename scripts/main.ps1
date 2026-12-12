@@ -1,9 +1,11 @@
 # Entry point. In zenith.ps1 every function and embedded resource is defined above this code;
-# in dev mode scripts/start.ps1 loads them from disk first.
+# in dev mode scripts/start.ps1 loads them from disk first. $Config/$Run/$NoUI/$Force/$Reboot come from
+# the param block of zenith.ps1 (or start.ps1); they are empty with irm | iex.
 
 $ErrorActionPreference = 'Stop'
+$script:ZAppConfig = ConvertFrom-ZJsonHash (Get-ZResource 'config/app.json')
 if (-not $script:ZUrl) {
-    $script:ZUrl = if ($env:ZENITH_URL) { $env:ZENITH_URL } else { 'https://zenith.example.invalid' }  # shortcut: placeholder domain, set the real one in Phase 6
+    $script:ZUrl = if ($env:ZENITH_URL) { $env:ZENITH_URL } else { $script:ZAppConfig.url }
 }
 
 Import-ZLanguage (Get-ZSetting 'language' (Get-ZDefaultLanguage))
@@ -20,7 +22,10 @@ Write-Host @'
 $isSta = [Threading.Thread]::CurrentThread.GetApartmentState() -eq 'STA'
 if (-not (Test-ZAdmin) -or -not $isSta) {
     Write-Host (Get-ZString 'console.elevating')
-    try { Start-ZElevated -ScriptPath $script:ZEntryPath -Url $script:ZUrl }
+    try {
+        $cli = Get-ZCliArgument -Config $Config -Run:$Run -NoUI:$NoUI -Force:$Force -Reboot:$Reboot
+        Start-ZElevated -ScriptPath $script:ZEntryPath -Url $script:ZUrl -Arguments $cli
+    }
     catch { Write-Warning ((Get-ZString 'console.elevationFailed') -f $_) }
     return
 }
@@ -38,6 +43,24 @@ if ($script:ZOSInfo.Arch -notin 'X64', 'Arm64') { Write-Warning ((Get-ZString 'c
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
     Write-ZLog 'winget not found' -Level WARN
     Write-Warning (Get-ZString 'console.noWinget')
+}
+
+# ---- Command line: -Config <preset> [-Run] [-NoUI] [-Force] [-Reboot]
+if ($NoUI -and -not ($Config -and $Run)) { Write-Warning (Get-ZString 'cli.noUiNeedsRun'); Stop-Transcript -ErrorAction SilentlyContinue | Out-Null; return }
+if ($Config) {
+    try { $preset = Resolve-ZPresetArgument $Config }
+    catch {
+        Write-Host "$($_.Exception.Message)" -ForegroundColor Red
+        Stop-Transcript -ErrorAction SilentlyContinue | Out-Null
+        exit 2
+    }
+    if ($Run) {
+        $code = Invoke-ZPresetHeadless $preset -Force:$Force -Reboot:$Reboot
+        Write-ZLog 'Zenith closed (headless)'
+        Stop-Transcript -ErrorAction SilentlyContinue | Out-Null
+        exit $code
+    }
+    $script:ZStartupPreset = $preset   # opened in the window, selected but not applied
 }
 
 try {

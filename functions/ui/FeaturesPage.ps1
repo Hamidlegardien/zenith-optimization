@@ -10,7 +10,7 @@ function Initialize-ZfeaturesPage {
     if ($null -eq $script:ZFeatureStates) {
         if (-not $script:ZBusy) {
             Set-ZBusy $true
-            [void](Start-ZJob -Command 'Get-ZFeatureState' -OnComplete {
+            [void](Start-ZJob -Command 'Get-ZFeatureState' -Context @{ Quiet = $true } -OnComplete {
                     Set-ZBusy $false
                     $script:ZFeatureStates = @{}
                     foreach ($r in @($args[0])) { if ($r) { $script:ZFeatureStates[$r.Id] = $r.State } }

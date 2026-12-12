@@ -83,7 +83,7 @@ function Start-ZAppScan {
     if ($script:ZBusy) { return }
     Set-ZBusy $true
     $script:ZAppsPage.FindName('ScanText').Visibility = 'Visible'
-    [void](Start-ZJob -Command 'Get-ZInstalledPackageId' -OnComplete {
+    [void](Start-ZJob -Command 'Get-ZInstalledPackageId' -Context @{ Quiet = $true } -OnComplete {
             Set-ZBusy $false
             $script:ZInstalledIds = @($args[0]) + '#scanned'   # marker: an empty PC still counts as scanned
             if ($script:ZCurrentPage -eq 'apps') { Show-ZPage 'apps' }

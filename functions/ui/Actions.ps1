@@ -149,8 +149,10 @@ function Restart-ZExplorer {
 }
 
 function Invoke-ZRevertSession {
+    # Latest session by default; the Log page passes any older session file.
+    param([string]$File)
     if ($script:ZBusy) { return }
-    $file = Get-ZLatestBackup
+    $file = if ($File) { Get-Item -LiteralPath $File -ErrorAction SilentlyContinue } else { Get-ZLatestBackup }
     if (-not $file) { [void](Show-ZMessage (Get-ZString 'revert.none')); return }
     $when = [datetime]::ParseExact($file.BaseName, 'yyyyMMdd-HHmmss', $null).ToString('g', [Globalization.CultureInfo]::CurrentUICulture)
     if ((Show-ZMessage ((Get-ZString 'confirm.revertSession') -f $when) -Buttons YesNo -Icon Warning) -ne 'Yes') { return }

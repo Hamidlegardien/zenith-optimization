@@ -1,4 +1,5 @@
-# Dev launcher: runs Zenith straight from the sources, no compile step.
+# Dev launcher: runs Zenith straight from the sources, no compile step. Same CLI as zenith.ps1.
+param([string]$Config, [switch]$Run, [switch]$NoUI, [switch]$Force, [switch]$Reboot)
 $script:ZRoot = Split-Path -Parent $PSScriptRoot
 $script:ZEntryPath = $PSCommandPath
 $script:ZVersion = 'dev'

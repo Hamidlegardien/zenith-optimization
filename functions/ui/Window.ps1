@@ -144,6 +144,8 @@ function New-ZMainWindow {
             Show-ZPage $script:ZCurrentPage
         })
     Show-ZPage $script:ZCurrentPage
+    # zenith.ps1 -Config <preset> without -Run: the preset is selected, the user reviews and applies.
+    if ($script:ZStartupPreset) { Add-ZPresetToSelection $script:ZStartupPreset; $script:ZStartupPreset = $null }
     $w
 }
 

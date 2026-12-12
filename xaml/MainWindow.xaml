@@ -59,6 +59,21 @@
       </DrawingImage.Drawing>
     </DrawingImage>
 
+    <!-- Simplified logo for sizes under 32 px: sun + one peak, no halo (PLAN.md section 7). -->
+    <DrawingImage x:Key="LogoSmall">
+      <DrawingImage.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="#0F172A">
+            <GeometryDrawing.Geometry><RectangleGeometry Rect="0,0,64,64" RadiusX="14" RadiusY="14"/></GeometryDrawing.Geometry>
+          </GeometryDrawing>
+          <GeometryDrawing Brush="#FBBF24">
+            <GeometryDrawing.Geometry><EllipseGeometry Center="32,20" RadiusX="10" RadiusY="10"/></GeometryDrawing.Geometry>
+          </GeometryDrawing>
+          <GeometryDrawing Brush="#F8FAFC" Geometry="M10,54 L32,28 54,54 Z"/>
+        </DrawingGroup>
+      </DrawingImage.Drawing>
+    </DrawingImage>
+
     <Style x:Key="Icon" TargetType="TextBlock">
       <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
       <Setter Property="FontSize" Value="16"/>

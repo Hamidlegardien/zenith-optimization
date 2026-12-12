@@ -75,6 +75,7 @@ function Update-ZJob {
         $j.PS.Dispose()
     }
     foreach ($e in $errors) { Write-ZLog "Job error: $e" -Level ERROR }
+    if (-not $j.Context.Quiet) { Show-ZNotification (Get-ZString $(if ($errors) { 'notify.doneWithErrors' } else { 'notify.done' })) }
     try { & $j.OnComplete $result $errors $j.Context }
     catch { Write-ZLog "Job completion handler failed: $($_ | Out-String)" -Level ERROR }
 }

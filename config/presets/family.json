@@ -1,0 +1,41 @@
+{
+    "id":  "family",
+    "name":  "preset.family.title",
+    "description":  "preset.family.desc",
+    "tweaks":  [
+                   "ZT_DisableTelemetry",
+                   "ZT_DisableTelemetryTasks",
+                   "ZT_DisableActivityHistory",
+                   "ZT_DisableAdvertisingId",
+                   "ZT_DisableTailoredExperiences",
+                   "ZT_DisableInkingTyping",
+                   "ZT_DisableOnlineSpeech",
+                   "ZT_DisableFeedbackRequests",
+                   "ZT_DisablePS7Telemetry",
+                   "ZT_LockScreenNoAds",
+                   "ZT_DisableCopilot",
+                   "ZT_DisableStartSuggestions",
+                   "ZT_DisableBingSearch",
+                   "ZT_DisableExplorerAds",
+                   "ZT_DisableTips",
+                   "ZT_DisableFinishSetup",
+                   "ZT_DisableDeliveryOptimizationP2P",
+                   "ZT_ShowFileExtensions"
+               ],
+    "appx":  [
+                 "AX_CandyCrush",
+                 "AX_TikTok",
+                 "AX_Instagram",
+                 "AX_Facebook",
+                 "AX_DisneyPlus",
+                 "AX_Netflix",
+                 "AX_PrimeVideo",
+                 "AX_LinkedIn"
+             ],
+    "apps":  [
+                 "APP_Firefox",
+                 "APP_VLC",
+                 "APP_7zip"
+             ],
+    "dns":  "cloudflare-family"
+}

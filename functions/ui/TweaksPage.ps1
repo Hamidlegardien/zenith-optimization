@@ -135,6 +135,9 @@ function Set-ZMode {
     if ($script:ZMode -eq $Mode) { return }
     $script:ZMode = $Mode
     Set-ZSetting 'mode' $Mode
+    # Keep the top bar switch in step when the mode changes from code.
+    $script:ZControls.ModeAdvanced.IsChecked = $Mode -eq 'advanced'
+    $script:ZControls.ModeBasic.IsChecked = $Mode -eq 'basic'
     # Never keep hidden tweaks selected: what you see is what gets applied.
     foreach ($t in Get-ZTweak | Where-Object { -not (Test-ZTweakVisible $_) }) { [void]$script:ZSelection.Remove($t.id) }
     Update-ZSelectionCount

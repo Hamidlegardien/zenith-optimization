@@ -26,28 +26,22 @@
     </DockPanel>
   </Border>
 
+  <WrapPanel Margin="0,0,0,16">
+    <Button x:Name="AppsShortcut" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="home.goApps"/></Button>
+    <Button x:Name="CleanShortcut" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="home.goClean"/></Button>
+    <Button x:Name="ProfilesShortcut" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="home.goProfiles"/></Button>
+  </WrapPanel>
+
   <Border CornerRadius="8" Padding="24" BorderThickness="1"
           Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
     <StackPanel>
       <TextBlock Tag="home.system" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
-      <Grid>
+      <TextBlock x:Name="DashLoading" Tag="home.loading" Foreground="{DynamicResource TextMuted}"/>
+      <Grid x:Name="DashGrid">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="200"/>
           <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-          <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
-        </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Tag="home.os" Foreground="{DynamicResource TextMuted}" Margin="0,4"/>
-        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="HomeOS" Margin="0,4" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
-        <TextBlock Grid.Row="1" Tag="home.version" Foreground="{DynamicResource TextMuted}" Margin="0,4"/>
-        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="HomeVersion" Margin="0,4" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
-        <TextBlock Grid.Row="2" Tag="home.build" Foreground="{DynamicResource TextMuted}" Margin="0,4"/>
-        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="HomeBuild" Margin="0,4" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
-        <TextBlock Grid.Row="3" Tag="home.arch" Foreground="{DynamicResource TextMuted}" Margin="0,4"/>
-        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="HomeArch" Margin="0,4" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
-        <TextBlock Grid.Row="4" Tag="home.admin" Foreground="{DynamicResource TextMuted}" Margin="0,4"/>
-        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="HomeAdmin" Margin="0,4" HorizontalAlignment="Left"/>
       </Grid>
     </StackPanel>
   </Border>
