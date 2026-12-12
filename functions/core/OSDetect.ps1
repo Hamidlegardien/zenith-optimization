@@ -17,6 +17,11 @@ function Get-ZOSInfo {
     }
 }
 
+function Get-ZCurrentOS {
+    if (-not $script:ZOSInfo) { $script:ZOSInfo = Get-ZOSInfo }
+    $script:ZOSInfo
+}
+
 function Test-ZOSCompatible {
     param(
         [Parameter(Mandatory)]$OSInfo,

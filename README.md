@@ -4,7 +4,7 @@
 
 Utilitaire d'optimisation pour **Windows 10 22H2** et **Windows 11 23H2 / 24H2 / 25H2** : installation d'applications, debloat, confidentialité, performance, réseau, Office officiel… avec un vrai système d'annulation.
 
-> ⚠️ **Projet en cours — Phase 1 (socle).** La fenêtre s'ouvre mais **aucune modification du système n'est encore disponible.**
+> ⚠️ **Projet en cours — Phase 2.** Disponibles : confidentialité et personnalisation (34 réglages réversibles). Applications, debloat, performance, réseau et Office arrivent dans les phases suivantes.
 
 ## Lancement en une ligne
 
@@ -17,6 +17,12 @@ irm https://zenith.example.invalid | iex
 *(Domaine provisoire : l'adresse définitive sera publiée à la première version.)*
 
 Zenith se relance tout seul en administrateur. Rien n'est installé : l'application tourne en mémoire, ses journaux, sauvegardes et préférences vont dans `%LOCALAPPDATA%\Zenith\`.
+
+## Ajouter un réglage
+
+Tout se passe dans `config/tweaks.json`, sans toucher au code : clés de registre (`value` + `originalValue`, ou `"<RemoveEntry>"` si la valeur n'existe pas par défaut), services, tâches planifiées, versions de Windows (`os`, `minBuild`), niveau (`basic` / `advanced` / `expert`) et risque. Ajoute le titre et la description dans `config/lang/*.json` : les tests vérifient le format et les traductions.
+
+> Les réglages s'appliquent au compte qui lance Zenith. Si l'élévation se fait avec un **autre** compte administrateur, les réglages « utilisateur » (HKCU) s'appliquent à ce compte-là.
 
 ## Sécurité
 
@@ -56,10 +62,11 @@ Windows Sandbox reprend la version de l'hôte : pour Windows 11, utilise une VM 
 ### Arborescence
 
 ```
-functions/core   Logger, Backup, RestorePoint, OSDetect, Elevation, I18n, Settings, Resources
-functions/ui     Fenêtre WPF, navigation, pages
-xaml/            MainWindow, thèmes clair/sombre, pages
-config/lang      Traductions (fr, en, ar)
+functions/core   Logger, Backup, Registry, RestorePoint, OSDetect, Elevation, I18n, Settings, Resources, Job (runspace)
+functions/tweaks Moteur de tweaks (état, appliquer, annuler, aperçu)
+functions/ui     Fenêtre WPF, navigation, pages, dialogues
+xaml/            MainWindow, thèmes clair/sombre, pages, dialogues
+config/          tweaks.json (réglages déclaratifs), lang/ (fr, en, ar)
 tools/           Check-Translations, Serve
 tests/           Tests Pester
 ```

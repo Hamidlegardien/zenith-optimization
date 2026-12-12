@@ -1,7 +1,8 @@
 function Initialize-ZhomePage {
     # Called by Show-ZPage 'home' (name built as Initialize-Z<id>Page).
     param([Parameter(Mandatory)]$Page)
-    $os = if ($script:ZOSInfo) { $script:ZOSInfo } else { Get-ZOSInfo }
+    $os = Get-ZCurrentOS
+    $Page.FindName('OneClickButton').Add_Click({ Invoke-ZRecommended })
     $Page.FindName('HomeOS').Text = "Windows $($os.Major) $($os.Edition)"
     $Page.FindName('HomeVersion').Text = $os.DisplayVersion
     $Page.FindName('HomeBuild').Text = "$($os.Build).$($os.UBR)"

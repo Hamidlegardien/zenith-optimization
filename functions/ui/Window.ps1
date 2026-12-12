@@ -39,14 +39,15 @@ function Set-ZUILanguage {
     $w.FlowDirection = if (Test-ZRtl) { 'RightToLeft' } else { 'LeftToRight' }
     $w.FontFamily = [Windows.Media.FontFamily]::new((Get-ZString 'lang.font'))
     Update-ZText $w
-    $script:ZControls.SelCount.Text = (Get-ZString 'bottom.selected') -f 0
-    $script:ZControls.StatusText.Text = Get-ZString 'bottom.ready'
+    Update-ZSelectionCount
+    if (-not $script:ZBusy) { $script:ZControls.StatusText.Text = Get-ZString 'bottom.ready' }
     Show-ZPage $script:ZCurrentPage
 }
 
 function Show-ZPage {
     param([Parameter(Mandatory)][string]$Id)
     $script:ZCurrentPage = $Id
+    $script:ZTweaksPage = $null
     $script:ZControls.PageTitle.Text = Get-ZString "nav.$Id"
     $xaml = Get-ZResource "xaml/pages/$Id.xaml" -Optional
     if ($xaml) {
@@ -111,6 +112,28 @@ function New-ZMainWindow {
     foreach ($rb in $script:ZControls.NavPanel.Children) {
         $rb.Add_Checked({ param($s) Show-ZPage $s.Tag })
     }
+
+    # Basic / Advanced: set the saved mode before wiring, so loading does not count as a change.
+    $script:ZMode = Get-ZSetting 'mode' 'basic'
+    $script:ZControls.ModeAdvanced.IsChecked = $script:ZMode -eq 'advanced'
+    $script:ZControls.ModeBasic.IsChecked = $script:ZMode -ne 'advanced'
+    $script:ZControls.ModeBasic.Add_Checked({ Set-ZMode 'basic' })
+    $script:ZControls.ModeAdvanced.Add_Checked({ Set-ZMode 'advanced' })
+
+    # Search filters the Optimisations page (apps join in Phase 3); typing elsewhere jumps there.
+    $script:ZControls.SearchBox.Add_TextChanged({
+            if ($script:ZCurrentPage -eq 'tweaks') { Update-ZTweakList }
+            else { ($script:ZControls.NavPanel.Children | Where-Object Tag -EQ 'tweaks').IsChecked = $true }
+        })
+
+    $script:ZControls.ApplyButton.Add_Click({ Invoke-ZTweakAction 'apply' })
+    $script:ZControls.RevertButton.Add_Click({ Invoke-ZTweakAction 'undo' })
+    $script:ZControls.ClearButton.Add_Click({
+            $script:ZSelection.Clear()
+            Update-ZSelectionCount
+            Update-ZTweakList
+        })
+    Show-ZPage $script:ZCurrentPage
     $w
 }
 

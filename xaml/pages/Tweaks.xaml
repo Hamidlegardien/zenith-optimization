@@ -1,0 +1,13 @@
+<!-- Optimisations page: cards are built by functions/ui/TweaksPage.ps1 from xaml/pages/TweakCard.xaml. -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel Margin="0,0,0,16">
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+      <Button x:Name="PreviewButton" Style="{DynamicResource Btn}" Margin="0,0,8,0"><TextBlock Tag="tweaks.preview"/></Button>
+      <Button x:Name="RevertSessionButton" Style="{DynamicResource Btn}"><TextBlock Tag="tweaks.revertSession"/></Button>
+    </StackPanel>
+    <TextBlock Tag="tweaks.intro" TextWrapping="Wrap" Margin="0,0,16,0" VerticalAlignment="Center"
+               Foreground="{DynamicResource TextMuted}"/>
+  </DockPanel>
+  <StackPanel x:Name="TweakList"/>
+</StackPanel>

@@ -12,6 +12,20 @@
     </StackPanel>
   </Border>
 
+  <Border CornerRadius="8" Padding="24" Margin="0,0,0,16" BorderThickness="1"
+          Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+    <DockPanel>
+      <Button x:Name="OneClickButton" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0"
+              Style="{DynamicResource Primary}">
+        <TextBlock Tag="home.oneClick" FontWeight="SemiBold" Margin="8,4"/>
+      </Button>
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Tag="home.oneClickTitle" FontSize="16" FontWeight="SemiBold"/>
+        <TextBlock Tag="home.oneClickDesc" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource TextMuted}"/>
+      </StackPanel>
+    </DockPanel>
+  </Border>
+
   <Border CornerRadius="8" Padding="24" BorderThickness="1"
           Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
     <StackPanel>

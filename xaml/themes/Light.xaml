@@ -10,4 +10,7 @@
   <SolidColorBrush x:Key="AccentText" Color="#0B1220"/>
   <SolidColorBrush x:Key="Hover" Color="#E2E8F0"/>
   <SolidColorBrush x:Key="Selected" Color="#E2E8F0"/>
+  <SolidColorBrush x:Key="Good" Color="#15803D"/>
+  <SolidColorBrush x:Key="Warn" Color="#B45309"/>
+  <SolidColorBrush x:Key="Bad" Color="#B91C1C"/>
 </ResourceDictionary>

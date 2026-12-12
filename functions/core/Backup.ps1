@@ -1,6 +1,8 @@
 # Every value Zenith touches is saved here first; Restore-ZBackup puts the originals back.
-# Session file: %LOCALAPPDATA%\Zenith\backup\<yyyyMMdd-HHmmss>.json = array of
-#   { Kind: "Registry", Path, Name, Exists, Type, Value }   (Binary values stored as base64)
+# Session file: %LOCALAPPDATA%\Zenith\backup\<yyyyMMdd-HHmmss>.json = array of entries:
+#   { Kind: "Registry", Path, Name, KeyExisted, Exists, Type, Value }   (Binary values stored as base64)
+#   { Kind: "Service",  Name, StartType }                                (Automatic | Manual | Disabled)
+#   { Kind: "Task",     Path, Enabled }                                  (full task path, e.g. \Microsoft\Windows\X\Y)
 
 $script:ZSession = $null
 
@@ -16,59 +18,80 @@ function Start-ZSession {
     $script:ZSession
 }
 
+function Get-ZScheduledTask {
+    param([Parameter(Mandatory)][string]$Path)
+    $i = $Path.LastIndexOf('\')
+    Get-ScheduledTask -TaskPath $Path.Substring(0, $i + 1) -TaskName $Path.Substring($i + 1) -ErrorAction SilentlyContinue
+}
+
+function Add-ZBackupEntry {
+    # Only the first backup of an item in a session is the true original.
+    param([Parameter(Mandatory)][hashtable]$Entry)
+    if (-not $script:ZSession) { Start-ZSession | Out-Null }
+    $id = '{0}|{1}|{2}' -f $Entry.Kind, $Entry.Path, $Entry.Name
+    if ($script:ZSession.Entries | Where-Object { $_.Id -eq $id }) { return }
+    $Entry.Id = $id
+    $script:ZSession.Entries.Add([pscustomobject]$Entry)
+    ConvertTo-Json -InputObject $script:ZSession.Entries.ToArray() -Depth 5 |
+        Set-Content -LiteralPath $script:ZSession.File -Encoding UTF8
+}
+
 function Backup-ZRegistryValue {
     param(
         [Parameter(Mandatory)][string]$Path,
         [Parameter(Mandatory)][AllowEmptyString()][string]$Name
     )
-    if (-not $script:ZSession) { Start-ZSession | Out-Null }
-    # Only the first backup in a session is the true original.
-    if ($script:ZSession.Entries | Where-Object { $_.Kind -eq 'Registry' -and $_.Path -eq $Path -and $_.Name -eq $Name }) { return }
+    $cur = Get-ZRegValue $Path $Name
+    $value = if ($cur.Value -is [byte[]]) { [Convert]::ToBase64String($cur.Value) } else { $cur.Value }
+    Add-ZBackupEntry @{ Kind = 'Registry'; Path = $Path; Name = $Name; KeyExisted = $cur.KeyExists
+        Exists = $cur.Exists; Type = $cur.Type; Value = $value }
+}
 
-    $entry = [ordered]@{ Kind = 'Registry'; Path = $Path; Name = $Name; Exists = $false; Type = $null; Value = $null }
-    if (Test-Path -LiteralPath $Path) {
-        $key = Get-Item -LiteralPath $Path
-        if ($key.GetValueNames() -contains $Name) {
-            $v = $key.GetValue($Name, $null, 'DoNotExpandEnvironmentNames')
-            $entry.Exists = $true
-            $entry.Type = $key.GetValueKind($Name).ToString()
-            $entry.Value = if ($v -is [byte[]]) { [Convert]::ToBase64String($v) } else { $v }
-        }
-    }
-    $script:ZSession.Entries.Add([pscustomobject]$entry)
-    ConvertTo-Json -InputObject $script:ZSession.Entries.ToArray() -Depth 5 |
-        Set-Content -LiteralPath $script:ZSession.File -Encoding UTF8
+function Backup-ZServiceState {
+    param([Parameter(Mandatory)][string]$Name)
+    $svc = Get-Service -Name $Name -ErrorAction SilentlyContinue
+    if ($svc) { Add-ZBackupEntry @{ Kind = 'Service'; Name = $Name; StartType = $svc.StartType.ToString() } }
+}
+
+function Backup-ZTaskState {
+    param([Parameter(Mandatory)][string]$Path)
+    $task = Get-ZScheduledTask $Path
+    if ($task) { Add-ZBackupEntry @{ Kind = 'Task'; Path = $Path; Enabled = $task.State -ne 'Disabled' } }
+}
+
+function Get-ZLatestBackup {
+    $dir = Join-Path (Get-ZDataDir) 'backup'
+    Get-ChildItem -LiteralPath $dir -Filter *.json -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 1
 }
 
 function Restore-ZBackup {
     # Returns the number of entries that could not be restored (0 = all good).
-    param([Parameter(Mandatory)][string]$File)
+    param([Parameter(Mandatory)][string]$File, [hashtable]$Sync = @{})
     $failed = 0
     # No @() here: PS 5.1 ConvertFrom-Json emits the whole array as one object; foreach unrolls it.
     $entries = Get-Content -LiteralPath $File -Raw -Encoding UTF8 | ConvertFrom-Json
+    $Sync.Status = Get-ZString 'job.restoring'
     foreach ($e in $entries) {
-        if ($e.Kind -ne 'Registry') { continue }
         try {
-            if ($e.Exists) {
-                if (-not (Test-Path -LiteralPath $e.Path)) { New-Item -Path $e.Path -Force | Out-Null }
-                $value = switch ($e.Type) {
-                    'Binary' { [Convert]::FromBase64String($e.Value) }
-                    'MultiString' { [string[]]@($e.Value) }
-                    'DWord' { [int]$e.Value }
-                    'QWord' { [long]$e.Value }
-                    default { [string]$e.Value }
+            switch ($e.Kind) {
+                'Registry' {
+                    if ($e.Exists) { Set-ZRegValue $e.Path $e.Name $e.Type $e.Value }
+                    else { Remove-ZRegValue $e.Path $e.Name -RemoveEmptyKey:(-not $e.KeyExisted) }
                 }
-                New-ItemProperty -LiteralPath $e.Path -Name $e.Name -PropertyType $e.Type -Value $value -Force | Out-Null
-            }
-            elseif (Test-Path -LiteralPath $e.Path) {
-                Remove-ItemProperty -LiteralPath $e.Path -Name $e.Name -ErrorAction SilentlyContinue
+                'Service' { Set-Service -Name $e.Name -StartupType $e.StartType -ErrorAction Stop }
+                'Task' {
+                    $task = Get-ZScheduledTask $e.Path
+                    if ($e.Enabled) { $task | Enable-ScheduledTask -ErrorAction Stop | Out-Null }
+                    else { $task | Disable-ScheduledTask -ErrorAction Stop | Out-Null }
+                }
             }
         }
         catch {
             $failed++
-            Write-ZLog "Restore failed for $($e.Path)\$($e.Name): $_" -Level ERROR
+            Write-ZLog "Restore failed for $($e.Id): $_" -Level ERROR
         }
     }
+    $Sync.Percent = 100
     Write-ZLog "Restored backup $File ($failed failure(s))"
     $failed
 }
