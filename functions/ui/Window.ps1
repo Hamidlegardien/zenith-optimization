@@ -70,7 +70,7 @@ function Invoke-ZSearch {
     # Global search: filters the current list page; from any other page, jumps to the first page with a match.
     $q = $script:ZControls.SearchBox.Text.Trim()
     switch ($script:ZCurrentPage) {
-        'tweaks' { Update-ZTweakList; return }
+        { $_ -in 'tweaks', 'performance', 'network', 'updates' } { Update-ZTweakList; return }
         'apps' { Update-ZAppList; return }
         'debloat' { Update-ZTweakList; Update-ZAppxList; return }
     }

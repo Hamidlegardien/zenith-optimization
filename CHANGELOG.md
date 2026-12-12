@@ -1,5 +1,21 @@
 # Changelog
 
+## [Non publié] — Phase 4 : performance, réseau, Windows Update
+
+### Ajouté
+- Moteur : réglages powercfg déclaratifs (`power` dans tweaks.json), valeur d'origine mémorisée par plan pour l'annulation ; conditions matérielles `battery` et `ram32`.
+- Module 5 — Performance (20 réglages) : plan Performances optimales (créé puis supprimé à l'annulation), cœurs débloqués secteur / batterie, état minimal du processeur, suspension USB, ASPM PCIe, Power Throttling, Mode Jeu, HAGS, Game DVR, optimisations plein écran, MMCSS (expert), veille prolongée, démarrage rapide, SysMain, indexation, NTFS (dernier accès, noms 8.3 en expert), compression mémoire (≥ 32 Go), services en Manuel (jamais Désactivé).
+- Gestionnaire des applications au démarrage (même interrupteur que le Gestionnaire des tâches, annulable).
+- Session de jeu temporaire (ferme les applis d'arrière-plan, plan le plus rapide, tout est restauré à l'arrêt).
+- Module 6 — Réseau : DNS en 1 clic sur toutes les cartes actives (IPv4 + IPv6), DNS personnalisé validé, retour au DHCP, DNS over HTTPS (Windows 11), test de latence avec recommandation, vidage du cache, réinitialisation réseau (pare-feu en option), Nagle (expert), Teredo, préférence IPv4, pas de partage P2P des mises à jour.
+- Wake-on-LAN : propriétés de la carte, réveil autorisé, proposition de désactiver le démarrage rapide, rappel BIOS/UEFI obligatoire avec redémarrage dans le firmware, MAC/IP copiables, envoi de paquet magique.
+- Module 8 — Windows Update : pause jusqu'à une date (35 jours max), sécurité uniquement, pas de pilotes, rester sur la version actuelle, réparation (caches renommés, jamais supprimés).
+- Annuler la dernière session restaure aussi DNS, réglages d'alimentation et propriétés de carte réseau.
+
+### Corrigé
+- Les scans « applications installées » et « apps préinstallées » ne gardaient qu'un seul paquet (sortie des jobs).
+- Un réglage absent sur la machine (ex. ASPM) ne fait plus planter une page : il est grisé.
+
 ## [Non publié] — Phase 3 : applications et debloat
 
 ### Ajouté

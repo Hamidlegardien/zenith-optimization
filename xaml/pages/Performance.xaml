@@ -1,0 +1,30 @@
+<!-- Performance page: gaming session, startup apps (functions/ui/PerformancePage.ps1) + performance tweak cards. -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextBlock Tag="perf.intro" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,12"/>
+
+  <Border CornerRadius="8" Padding="16" Margin="0,0,0,12" BorderThickness="1"
+          Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+    <DockPanel>
+      <Button x:Name="GamingButton" DockPanel.Dock="Right" Style="{DynamicResource Primary}" VerticalAlignment="Center">
+        <TextBlock x:Name="GamingButtonText" Margin="6,2"/>
+      </Button>
+      <StackPanel Margin="0,0,16,0">
+        <TextBlock Tag="perf.gamingTitle" FontSize="16" FontWeight="SemiBold"/>
+        <TextBlock x:Name="GamingStatus" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource TextMuted}"/>
+      </StackPanel>
+    </DockPanel>
+  </Border>
+
+  <Expander x:Name="StartupExpander" Margin="0,0,0,12" Foreground="{DynamicResource Text}">
+    <Expander.Header>
+      <TextBlock x:Name="StartupHeader" FontSize="16" FontWeight="SemiBold"/>
+    </Expander.Header>
+    <StackPanel Margin="0,8,0,0">
+      <TextBlock Tag="perf.startupIntro" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,8"/>
+      <StackPanel x:Name="StartupList"/>
+    </StackPanel>
+  </Expander>
+
+  <StackPanel x:Name="TweakList"/>
+</StackPanel>

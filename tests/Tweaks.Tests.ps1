@@ -37,13 +37,18 @@ Describe 'tweaks.json' {
         $tweaks.id | Where-Object { $_ -notmatch '^ZT_\w+$' } | Should -BeNullOrEmpty
     }
     It '<_.id> is well formed' -ForEach $tweakDefs {
-        $_.category | Should -BeIn 'privacy', 'personalization', 'debloat'
+        $_.category | Should -BeIn 'privacy', 'personalization', 'debloat', 'performance', 'network', 'updates'
         $_.level | Should -BeIn 'basic', 'advanced', 'expert'
         $_.risk | Should -BeIn 'low', 'medium', 'high'
         @($_.os | Where-Object { $_ -notin '10', '11' }) | Should -BeNullOrEmpty
         foreach ($k in @($_.title, $_.description, $_.warning) | Where-Object { $_ }) { $en.ContainsKey($k) | Should -BeTrue -Because $k }
         if ($_.recommended) { "$($_.level)/$($_.risk)" | Should -Be 'basic/low' }
-        @(@($_.registry) + @($_.services) + @($_.scheduledTasks) + @($_.invokeScript) | Where-Object { $_ }).Count | Should -BeGreaterThan 0
+        @(@($_.registry) + @($_.services) + @($_.scheduledTasks) + @($_.invokeScript) + @($_.power) | Where-Object { $_ }).Count | Should -BeGreaterThan 0
+        foreach ($p in @($_.power | Where-Object { $_ })) {
+            $p.subgroup | Should -Match '^[0-9a-f]{8}-[0-9a-f-]{27}$'
+            $p.setting | Should -Match '^[0-9a-f]{8}-[0-9a-f-]{27}$'
+            ($null -ne $p.ac -or $null -ne $p.dc) | Should -BeTrue
+        }
         # Script tweaks must be undoable, detectable, and only call Zenith functions.
         foreach ($cmd in @($_.invokeScript) + @($_.undoScript) + @($_.detect) | Where-Object { $_ }) {
             $cmd | Should -Match '^[A-Za-z]+-Z\w+$'
@@ -64,7 +69,9 @@ Describe 'tweaks.json' {
     }
     It 'gives every tweak a readable state and plan on this machine' {
         foreach ($t in $tweaks | Where-Object Compatible) {
-            Get-ZTweakState $t | Should -BeIn 'Applied', 'NotApplied', 'Partial', 'Unknown'
+            # Some checks (memory compression...) need admin; CI runs elevated.
+            $state = try { Get-ZTweakState $t } catch { if (Test-ZAdmin) { throw } else { 'Unknown' } }
+            $state | Should -BeIn 'Applied', 'NotApplied', 'Partial', 'Unknown'
             @(Get-ZTweakPlan $t).Count | Should -BeGreaterThan 0
         }
     }
@@ -160,11 +167,11 @@ Describe 'Optimisations page' {
     }
     It 'shows only basic, low-risk, compatible tweaks in Basic mode' {
         Set-ZMode 'basic'
-        Get-CardCount | Should -Be @(Get-ZTweak | Where-Object { $_.category -ne 'debloat' -and $_.Compatible -and $_.level -eq 'basic' -and $_.risk -eq 'low' }).Count
+        Get-CardCount | Should -Be @(Get-ZTweak | Where-Object { $_.category -in 'privacy', 'personalization' -and $_.Compatible -and $_.level -eq 'basic' -and $_.risk -eq 'low' }).Count
     }
     It 'shows everything in Advanced mode, with risk badges' {
         Set-ZMode 'advanced'
-        Get-CardCount | Should -Be @(Get-ZTweak | Where-Object category -NE 'debloat').Count
+        Get-CardCount | Should -Be @(Get-ZTweak | Where-Object { $_.category -in 'privacy', 'personalization' }).Count
         $script:ZControls.PageHost.Content.FindName('PreviewButton').Visibility | Should -Be 'Visible'
     }
     It 'filters with the search box' {

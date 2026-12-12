@@ -1,0 +1,28 @@
+<!-- Windows Update page: pause, repair (functions/ui/UpdatesPage.ps1) + update policy tweak cards. -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextBlock Tag="wu.intro" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,12"/>
+  <Border CornerRadius="8" Padding="16" Margin="0,0,0,12" BorderThickness="1"
+          Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+    <StackPanel>
+      <TextBlock Tag="wu.pauseTitle" FontSize="16" FontWeight="SemiBold"/>
+      <TextBlock x:Name="PauseStatus" Margin="0,4,0,8" Foreground="{DynamicResource TextMuted}"/>
+      <WrapPanel>
+        <DatePicker x:Name="PauseDate" Width="170" Margin="0,0,8,8"/>
+        <Button x:Name="PauseButton" Style="{DynamicResource Primary}" Margin="0,0,8,8"><TextBlock Tag="wu.pause"/></Button>
+        <Button x:Name="ResumeButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="wu.resume"/></Button>
+      </WrapPanel>
+    </StackPanel>
+  </Border>
+  <Border CornerRadius="8" Padding="16" Margin="0,0,0,8" BorderThickness="1"
+          Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+    <DockPanel>
+      <Button x:Name="RepairButton" DockPanel.Dock="Right" Style="{DynamicResource Btn}" VerticalAlignment="Center"><TextBlock Tag="wu.repair"/></Button>
+      <StackPanel Margin="0,0,16,0">
+        <TextBlock Tag="wu.repairTitle" FontSize="16" FontWeight="SemiBold"/>
+        <TextBlock Tag="wu.repairDesc" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource TextMuted}"/>
+      </StackPanel>
+    </DockPanel>
+  </Border>
+  <StackPanel x:Name="TweakList"/>
+</StackPanel>

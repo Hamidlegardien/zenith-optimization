@@ -474,5 +474,240 @@
     "title": "tweak.edgeRemove.title", "description": "tweak.edgeRemove.desc", "warning": "tweak.edgeRemove.warn",
     "invokeScript": ["Remove-ZEdge"], "undoScript": ["Install-ZEdge"], "detect": "Test-ZEdgeRemoved",
     "requiresReboot": true, "requiresExplorerRestart": false
+  },
+
+  {
+    "id": "ZT_UltimatePerformance", "category": "performance", "level": "advanced", "risk": "medium",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.ultimate.title", "description": "tweak.ultimate.desc", "warning": "tweak.ultimate.warn",
+    "invokeScript": ["Enable-ZUltimatePlan"], "undoScript": ["Disable-ZUltimatePlan"], "detect": "Test-ZUltimatePlanActive",
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_UnparkCores", "category": "performance", "level": "advanced", "risk": "medium",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.unpark.title", "description": "tweak.unpark.desc",
+    "power": [ { "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "0cc5b647-c1df-4637-891a-dec35c318583", "ac": 100 } ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_UnparkCoresBattery", "category": "performance", "level": "expert", "risk": "medium", "requires": "battery",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.unparkBattery.title", "description": "tweak.unparkBattery.desc", "warning": "tweak.battery.warn",
+    "power": [ { "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "0cc5b647-c1df-4637-891a-dec35c318583", "dc": 100 } ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_MinProcessorState", "category": "performance", "level": "advanced", "risk": "medium",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.minCpu.title", "description": "tweak.minCpu.desc", "warning": "tweak.minCpu.warn",
+    "power": [ { "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "893dee8e-2bef-41e0-89c6-b55d0929964c", "ac": 100 } ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableUsbSuspend", "category": "performance", "level": "advanced", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.usbSuspend.title", "description": "tweak.usbSuspend.desc",
+    "power": [ { "subgroup": "2a737441-1930-4402-8d77-b2bebba308a3", "setting": "48e6b7a6-50f5-4782-a5d4-53bb8f07e226", "ac": 0, "dc": 0 } ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisablePcieAspm", "category": "performance", "level": "advanced", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.aspm.title", "description": "tweak.aspm.desc",
+    "power": [ { "subgroup": "501a4d13-42af-4429-9fd1-a8139f2c7d7e", "setting": "ee12f906-d277-404b-b6da-e5fa1a576df5", "ac": 0, "dc": 0 } ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisablePowerThrottling", "category": "performance", "level": "advanced", "risk": "medium",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.powerThrottling.title", "description": "tweak.powerThrottling.desc", "warning": "tweak.battery.warn",
+    "registry": [
+      { "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling", "name": "PowerThrottlingOff", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": true, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_GameMode", "category": "performance", "level": "basic", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.gameMode.title", "description": "tweak.gameMode.desc",
+    "registry": [
+      { "path": "HKCU:\\Software\\Microsoft\\GameBar", "name": "AutoGameModeEnabled", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" },
+      { "path": "HKCU:\\Software\\Microsoft\\GameBar", "name": "AllowAutoGameMode", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_HAGS", "category": "performance", "level": "advanced", "risk": "medium",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.hags.title", "description": "tweak.hags.desc",
+    "registry": [
+      { "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers", "name": "HwSchMode", "type": "DWord", "value": 2, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": true, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableGameDVR", "category": "performance", "level": "basic", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.gameDvr.title", "description": "tweak.gameDvr.desc",
+    "registry": [
+      { "path": "HKCU:\\System\\GameConfigStore", "name": "GameDVR_Enabled", "type": "DWord", "value": 0, "originalValue": 1 },
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR", "name": "AppCaptureEnabled", "type": "DWord", "value": 0, "originalValue": 1 },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR", "name": "AllowGameDVR", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableFSO", "category": "performance", "level": "advanced", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.fso.title", "description": "tweak.fso.desc",
+    "registry": [
+      { "path": "HKCU:\\System\\GameConfigStore", "name": "GameDVR_FSEBehaviorMode", "type": "DWord", "value": 2, "originalValue": 0 },
+      { "path": "HKCU:\\System\\GameConfigStore", "name": "GameDVR_HonorUserFSEBehaviorMode", "type": "DWord", "value": 1, "originalValue": 0 },
+      { "path": "HKCU:\\System\\GameConfigStore", "name": "GameDVR_DXGIHonorFSEWindowsCompatible", "type": "DWord", "value": 1, "originalValue": 0 }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_MMCSS", "category": "performance", "level": "expert", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.mmcss.title", "description": "tweak.mmcss.desc", "warning": "tweak.uncertain.warn",
+    "registry": [
+      { "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "name": "SystemResponsiveness", "type": "DWord", "value": 0, "originalValue": 20 },
+      { "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "name": "NetworkThrottlingIndex", "type": "DWord", "value": 4294967295, "originalValue": 10 },
+      { "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games", "name": "Priority", "type": "DWord", "value": 6, "originalValue": 2 },
+      { "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games", "name": "Scheduling Category", "type": "String", "value": "High", "originalValue": "Medium" },
+      { "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games", "name": "SFIO Priority", "type": "String", "value": "High", "originalValue": "Normal" }
+    ],
+    "requiresReboot": true, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableHibernation", "category": "performance", "level": "advanced", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.hibernation.title", "description": "tweak.hibernation.desc", "warning": "tweak.hibernation.warn",
+    "invokeScript": ["Disable-ZHibernation"], "undoScript": ["Enable-ZHibernation"], "detect": "Test-ZHibernationOff",
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableFastStartup", "category": "performance", "level": "basic", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.fastStartup.title", "description": "tweak.fastStartup.desc",
+    "registry": [
+      { "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power", "name": "HiberbootEnabled", "type": "DWord", "value": 0, "originalValue": 1 }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableSysMain", "category": "performance", "level": "advanced", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.sysmain.title", "description": "tweak.sysmain.desc",
+    "services": [ { "name": "SysMain", "startupType": "Disabled", "originalType": "Automatic" } ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableSearchIndexing", "category": "performance", "level": "advanced", "risk": "medium",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.indexing.title", "description": "tweak.indexing.desc", "warning": "tweak.indexing.warn",
+    "services": [ { "name": "WSearch", "startupType": "Disabled", "originalType": "Automatic" } ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_NtfsLastAccess", "category": "performance", "level": "advanced", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.lastAccess.title", "description": "tweak.lastAccess.desc",
+    "registry": [
+      { "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem", "name": "NtfsDisableLastAccessUpdate", "type": "DWord", "value": 2147483649, "originalValue": 2147483650 }
+    ],
+    "requiresReboot": true, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_Ntfs8dot3", "category": "performance", "level": "expert", "risk": "medium",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.ntfs83.title", "description": "tweak.ntfs83.desc", "warning": "tweak.ntfs83.warn",
+    "registry": [
+      { "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem", "name": "NtfsDisable8dot3NameCreation", "type": "DWord", "value": 1, "originalValue": 2 }
+    ],
+    "requiresReboot": true, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableMemoryCompression", "category": "performance", "level": "advanced", "risk": "low", "requires": "ram32",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.memCompression.title", "description": "tweak.memCompression.desc",
+    "invokeScript": ["Disable-ZMemoryCompression"], "undoScript": ["Enable-ZMemoryCompression"], "detect": "Test-ZMemoryCompressionOff",
+    "requiresReboot": true, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_ServicesManual", "category": "performance", "level": "advanced", "risk": "medium",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.servicesManual.title", "description": "tweak.servicesManual.desc",
+    "services": [
+      { "name": "MapsBroker", "startupType": "Manual", "originalType": "Automatic" },
+      { "name": "TrkWks", "startupType": "Manual", "originalType": "Automatic" },
+      { "name": "PcaSvc", "startupType": "Manual", "originalType": "Automatic" },
+      { "name": "edgeupdate", "startupType": "Manual", "originalType": "Automatic" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+
+  {
+    "id": "ZT_DisableNagle", "category": "network", "level": "expert", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.nagle.title", "description": "tweak.nagle.desc", "warning": "tweak.uncertain.warn",
+    "invokeScript": ["Disable-ZNagle"], "undoScript": ["Enable-ZNagle"], "detect": "Test-ZNagleOff",
+    "requiresReboot": true, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableTeredo", "category": "network", "level": "advanced", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.teredo.title", "description": "tweak.teredo.desc",
+    "invokeScript": ["Disable-ZTeredo"], "undoScript": ["Enable-ZTeredo"], "detect": "Test-ZTeredoOff",
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_PreferIPv4", "category": "network", "level": "advanced", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.preferIPv4.title", "description": "tweak.preferIPv4.desc",
+    "registry": [
+      { "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters", "name": "DisabledComponents", "type": "DWord", "value": 32, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": true, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableDeliveryOptimizationP2P", "category": "network", "level": "basic", "risk": "low", "recommended": true,
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.doP2P.title", "description": "tweak.doP2P.desc",
+    "registry": [
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "name": "DODownloadMode", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+
+  {
+    "id": "ZT_WUSecurityOnly", "category": "updates", "level": "basic", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.wuSecurity.title", "description": "tweak.wuSecurity.desc", "warning": "tweak.wuHome.warn",
+    "registry": [
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate", "name": "DeferFeatureUpdates", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate", "name": "DeferFeatureUpdatesPeriodInDays", "type": "DWord", "value": 365, "originalValue": "<RemoveEntry>" },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate", "name": "DeferQualityUpdates", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate", "name": "DeferQualityUpdatesPeriodInDays", "type": "DWord", "value": 4, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_WUNoDrivers", "category": "updates", "level": "basic", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.wuDrivers.title", "description": "tweak.wuDrivers.desc",
+    "registry": [
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate", "name": "ExcludeWUDriversInQualityUpdate", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_WUBlockUpgrade", "category": "updates", "level": "advanced", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.wuBlock.title", "description": "tweak.wuBlock.desc", "warning": "tweak.wuHome.warn",
+    "invokeScript": ["Set-ZTargetRelease"], "undoScript": ["Clear-ZTargetRelease"], "detect": "Test-ZTargetRelease",
+    "requiresReboot": false, "requiresExplorerRestart": false
   }
 ]

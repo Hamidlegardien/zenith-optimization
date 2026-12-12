@@ -1,0 +1,68 @@
+<!-- Network page: DNS, tools, Wake-on-LAN (functions/ui/NetworkPage.ps1) + network tweak cards. -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextBlock Tag="net.dnsTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,4"/>
+  <TextBlock x:Name="CurrentDns" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left"
+             Foreground="{DynamicResource TextMuted}" Margin="0,0,0,8"/>
+  <WrapPanel Margin="0,0,0,4">
+    <Button x:Name="TestDnsButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="net.test"/></Button>
+    <Button x:Name="DhcpButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="net.dhcp"/></Button>
+    <CheckBox x:Name="DohCheck" VerticalAlignment="Center" Margin="8,0,0,8" Foreground="{DynamicResource Text}">
+      <TextBlock Tag="net.doh" Margin="4,0,0,0"/>
+    </CheckBox>
+  </WrapPanel>
+  <WrapPanel x:Name="DnsList" Margin="0,0,0,8"/>
+
+  <Border CornerRadius="8" Padding="16" Margin="0,0,0,16" BorderThickness="1"
+          Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+    <StackPanel>
+      <TextBlock Tag="net.custom" FontWeight="SemiBold" Margin="0,0,0,8"/>
+      <WrapPanel>
+        <TextBox x:Name="CustomV4a" Width="150" Margin="0,0,8,8" Padding="4" FlowDirection="LeftToRight"/>
+        <TextBox x:Name="CustomV4b" Width="150" Margin="0,0,8,8" Padding="4" FlowDirection="LeftToRight"/>
+        <TextBox x:Name="CustomV6" Width="240" Margin="0,0,8,8" Padding="4" FlowDirection="LeftToRight"/>
+        <Button x:Name="CustomButton" Style="{DynamicResource Btn}" Margin="0,0,0,8"><TextBlock Tag="net.useCustom"/></Button>
+      </WrapPanel>
+      <TextBlock Tag="net.customHelp" FontSize="12" Foreground="{DynamicResource TextMuted}"/>
+    </StackPanel>
+  </Border>
+
+  <TextBlock Tag="net.toolsTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+  <WrapPanel Margin="0,0,0,16">
+    <Button x:Name="FlushButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="net.flush"/></Button>
+    <Button x:Name="ResetButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="net.reset"/></Button>
+    <CheckBox x:Name="FirewallCheck" VerticalAlignment="Center" Margin="0,0,0,8" Foreground="{DynamicResource Text}">
+      <TextBlock Tag="net.resetFirewall" Margin="4,0,0,0"/>
+    </CheckBox>
+  </WrapPanel>
+
+  <Border CornerRadius="8" Padding="16" Margin="0,0,0,8" BorderThickness="1"
+          Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+    <StackPanel>
+      <TextBlock Tag="net.wolTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+      <TextBlock x:Name="WolNone" Tag="net.wolNone" Visibility="Collapsed" Foreground="{DynamicResource TextMuted}"/>
+      <StackPanel x:Name="WolPanel">
+        <WrapPanel>
+          <ComboBox x:Name="WolAdapter" MinWidth="260" Margin="0,0,8,8" DisplayMemberPath="Name"/>
+          <Button x:Name="WolEnableButton" Style="{DynamicResource Primary}" Margin="0,0,8,8"><TextBlock Tag="net.wolEnable"/></Button>
+          <Button x:Name="WolDisableButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="net.wolDisable"/></Button>
+        </WrapPanel>
+        <WrapPanel Margin="0,0,0,8">
+          <TextBlock Tag="net.mac" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource TextMuted}"/>
+          <TextBlock x:Name="WolMac" VerticalAlignment="Center" FlowDirection="LeftToRight" FontFamily="Consolas" Margin="0,0,6,0"/>
+          <Button x:Name="CopyMacButton" Style="{DynamicResource Btn}" Margin="0,0,16,0"><TextBlock Tag="net.copy"/></Button>
+          <TextBlock Tag="net.ip" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource TextMuted}"/>
+          <TextBlock x:Name="WolIp" VerticalAlignment="Center" FlowDirection="LeftToRight" FontFamily="Consolas" Margin="0,0,6,0"/>
+          <Button x:Name="CopyIpButton" Style="{DynamicResource Btn}"><TextBlock Tag="net.copy"/></Button>
+        </WrapPanel>
+        <WrapPanel>
+          <TextBlock Tag="net.wolTest" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource TextMuted}"/>
+          <TextBox x:Name="WolTestMac" Width="170" Padding="4" Margin="0,0,8,0" FlowDirection="LeftToRight" FontFamily="Consolas"/>
+          <Button x:Name="WolSendButton" Style="{DynamicResource Btn}"><TextBlock Tag="net.wolSend"/></Button>
+        </WrapPanel>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+
+  <StackPanel x:Name="TweakList"/>
+</StackPanel>

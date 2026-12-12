@@ -3,6 +3,9 @@
 #   { Kind: "Registry", Path, Name, KeyExisted, Exists, Type, Value }   (Binary values stored as base64)
 #   { Kind: "Service",  Name, StartType }                                (Automatic | Manual | Disabled)
 #   { Kind: "Task",     Path, Enabled }                                  (full task path, e.g. \Microsoft\Windows\X\Y)
+#   { Kind: "Power",    Path: scheme guid, Name: "subgroup|setting", AC, DC }
+#   { Kind: "Dns",      Path: interface index, Name: alias, IPv4: [], IPv6: [] }   (empty list = DHCP)
+#   { Kind: "NetAdvanced", Path: adapter name, Name: registry keyword, Value }
 
 $script:ZSession = $null
 
@@ -83,6 +86,14 @@ function Restore-ZBackup {
                     $task = Get-ZScheduledTask $e.Path
                     if ($e.Enabled) { $task | Enable-ScheduledTask -ErrorAction Stop | Out-Null }
                     else { $task | Disable-ScheduledTask -ErrorAction Stop | Out-Null }
+                }
+                'Power' {
+                    $sub, $setting = $e.Name -split '\|'
+                    Set-ZPowerIndex $sub $setting $e.AC $e.DC $e.Path
+                }
+                'Dns' { Set-ZDnsServer -InterfaceIndex $e.Path -IPv4 @($e.IPv4) -IPv6 @($e.IPv6) }
+                'NetAdvanced' {
+                    Set-NetAdapterAdvancedProperty -Name $e.Path -RegistryKeyword $e.Name -RegistryValue $e.Value -NoRestart -ErrorAction Stop
                 }
             }
         }

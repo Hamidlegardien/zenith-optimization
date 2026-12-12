@@ -20,7 +20,11 @@ function Test-ZTextMatch {
 
 function Update-ZTweakState {
     $script:ZTweakStates = @{}
-    foreach ($t in Get-ZTweak | Where-Object Compatible) { $script:ZTweakStates[$t.id] = Get-ZTweakState $t }
+    # One broken check (missing service, setting, permission) must never break a whole page.
+    foreach ($t in Get-ZTweak | Where-Object Compatible) {
+        $script:ZTweakStates[$t.id] = try { Get-ZTweakState $t }
+        catch { Write-ZLog "State check failed for $($t.id): $_" -Level WARN; 'Unknown' }
+    }
 }
 
 function Set-ZBadge {

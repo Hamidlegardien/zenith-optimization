@@ -42,6 +42,15 @@ function Start-ZJob {
     $true
 }
 
+function ConvertFrom-ZJobOutput {
+    # One object stays an object (batch results); several stay a list (scans, latency tests).
+    param([AllowNull()]$Output)
+    $items = @($Output | ForEach-Object { $_ })
+    if ($items.Count -eq 0) { return $null }
+    if ($items.Count -eq 1) { return $items[0] }
+    , $items
+}
+
 function Update-ZJob {
     $j = $script:ZJob
     if (-not $j) { return }
@@ -57,7 +66,7 @@ function Update-ZJob {
     $result = $null
     $errors = @()
     try {
-        $result = $j.PS.EndInvoke($j.Handle) | Select-Object -Last 1
+        $result = ConvertFrom-ZJobOutput $j.PS.EndInvoke($j.Handle)
         $errors = @($j.PS.Streams.Error)
     }
     catch { $errors = @($_) }

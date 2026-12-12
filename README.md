@@ -4,7 +4,7 @@
 
 Utilitaire d'optimisation pour **Windows 10 22H2** et **Windows 11 23H2 / 24H2 / 25H2** : installation d'applications, debloat, confidentialité, performance, réseau, Office officiel… avec un vrai système d'annulation.
 
-> ⚠️ **Projet en cours — Phase 3.** Disponibles : installateur d'applications (winget), debloat, confidentialité et personnalisation. Performance, réseau, mises à jour et Office arrivent dans les phases suivantes.
+> ⚠️ **Projet en cours — Phase 4.** Disponibles : applications, debloat, confidentialité, personnalisation, performance, réseau (DNS, Wake-on-LAN) et Windows Update. Office, fonctionnalités Windows, outils et licence arrivent en Phase 5.
 
 ## Lancement en une ligne
 
@@ -66,9 +66,12 @@ functions/core   Logger, Backup, Registry, RestorePoint, OSDetect, Elevation, I1
 functions/tweaks Moteur de tweaks (état, appliquer, annuler, aperçu)
 functions/apps   winget, Chocolatey (secours), file d'installation
 functions/debloat Apps préinstallées (liste protégée), OneDrive, Edge
+functions/performance Plans et réglages powercfg, démarrage, session de jeu
+functions/network DNS, DoH, latence, reset, Wake-on-LAN
+functions/updates Pause, réparation, version cible de Windows Update
 functions/ui     Fenêtre WPF, navigation, pages, dialogues
 xaml/            MainWindow, thèmes clair/sombre, pages, dialogues
-config/          tweaks.json, applications.json, appx.json, lang/ (fr, en, ar)
+config/          tweaks.json, applications.json, appx.json, dns.json, lang/ (fr, en, ar)
 tools/           Check-Translations, Serve
 tests/           Tests Pester
 ```

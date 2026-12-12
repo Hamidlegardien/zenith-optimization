@@ -6,6 +6,8 @@
 #   "value": "<RemoveEntry>" -> applying deletes the value (e.g. a Run entry)
 #   "detect": "Test-ZXxx"    -> state of script-based tweaks
 #   "irreversible": true     -> Undo is best effort (reinstall); shown in red and confirmed separately
+#   "power": [{ "subgroup", "setting", "ac"?, "dc"? }] -> powercfg values on the active plan;
+#                              Undo puts back the first value Zenith saw (power-originals.json)
 
 $script:ZTweaks = $null
 $script:ZRequirementCache = @{}
@@ -16,6 +18,8 @@ function Test-ZRequirement {
     if (-not $script:ZRequirementCache.ContainsKey($Name)) {
         $script:ZRequirementCache[$Name] = switch ($Name) {
             'nvidia' { [bool](Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Where-Object Name -Match 'NVIDIA') }
+            'battery' { [bool](Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue) }
+            'ram32' { (Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory -ge 31GB }
             default { $false }
         }
     }
@@ -27,11 +31,20 @@ function Get-ZTweak {
         $os = Get-ZCurrentOS
         # "| ForEach-Object { $_ }" unrolls the array PS 5.1 ConvertFrom-Json returns as one object.
         $script:ZTweaks = @(Get-ZResource 'config/tweaks.json' | ConvertFrom-Json | ForEach-Object { $_ } | ForEach-Object {
-                $ok = (Test-ZOSCompatible $os $_.os ([int]$_.minBuild)) -and (Test-ZRequirement $_.requires)
+                $ok = (Test-ZOSCompatible $os $_.os ([int]$_.minBuild)) -and (Test-ZRequirement $_.requires) -and (Test-ZPowerItemsExist $_)
                 $_ | Add-Member -NotePropertyName Compatible -NotePropertyValue $ok -PassThru
             })
     }
     $script:ZTweaks
+}
+
+function Test-ZPowerItemsExist {
+    # Some power settings (e.g. PCIe ASPM) are missing on some PCs: such tweaks are shown as not compatible.
+    param([Parameter(Mandatory)]$Tweak)
+    foreach ($p in @($Tweak.power | Where-Object { $_ })) {
+        try { $null = Get-ZPowerIndex $p.subgroup $p.setting } catch { return $false }
+    }
+    $true
 }
 
 function Test-ZRemoveMarker {
@@ -60,6 +73,10 @@ function Get-ZTweakState {
         $cur = Get-ZRegValue $r.path $r.name
         if (Test-ZRemoveMarker $r.value) { $checks.Add(-not $cur.Exists) }
         else { $checks.Add($cur.Exists -and (Test-ZRegDataEqual $r.type $cur.Value $r.value)) }
+    }
+    foreach ($p in Get-ZTweakItem $Tweak 'power') {
+        $cur = Get-ZPowerIndex $p.subgroup $p.setting
+        $checks.Add(($null -eq $p.ac -or $cur.AC -eq $p.ac) -and ($null -eq $p.dc -or $cur.DC -eq $p.dc))
     }
     # "detect": name of a Zenith function returning $true when the tweak is applied (script-based tweaks).
     if ($Tweak.detect) { $checks.Add([bool](& $Tweak.detect)) }
@@ -90,6 +107,10 @@ function Get-ZTweakPlan {
     }
     foreach ($t in Get-ZTweakItem $Tweak 'scheduledTasks') {
         "TASK     $($t.path) -> $(if ($Undo) { 'Enabled' } else { $t.state })"
+    }
+    foreach ($p in Get-ZTweakItem $Tweak 'power') {
+        $what = if ($Undo) { 'original' } else { (@($(if ($null -ne $p.ac) { "AC=$($p.ac)" }), $(if ($null -ne $p.dc) { "DC=$($p.dc)" })) | Where-Object { $_ }) -join ' ' }
+        "POWER    powercfg $($p.subgroup) $($p.setting) -> $what"
     }
     foreach ($line in @($(if ($Undo) { $Tweak.undoScript } else { $Tweak.invokeScript }) | Where-Object { $_ })) {
         "SCRIPT   $line"
@@ -127,8 +148,16 @@ function Invoke-ZTweak {
         if (-not $Undo -and $t.state -eq 'Disabled') { $task | Disable-ScheduledTask | Out-Null }
         else { $task | Enable-ScheduledTask | Out-Null }
     }
+    # Scripts run before power settings: a plan switch (Ultimate Performance) must happen first.
     $code = @($(if ($Undo) { $Tweak.undoScript } else { $Tweak.invokeScript }) | Where-Object { $_ })
     if ($code) { & ([scriptblock]::Create($code -join "`n")) }
+    foreach ($p in Get-ZTweakItem $Tweak 'power') {
+        if ($Undo) { Restore-ZPowerOriginal $p.subgroup $p.setting }
+        else {
+            Save-ZPowerOriginal $p.subgroup $p.setting
+            Set-ZPowerIndex $p.subgroup $p.setting $p.ac $p.dc
+        }
+    }
     Write-ZLog "$(if ($Undo) { 'Undid' } else { 'Applied' }) tweak $($Tweak.id)"
 }
 
