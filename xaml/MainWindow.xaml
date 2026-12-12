@@ -1,0 +1,263 @@
+<!-- No visible text here: every label is a TextBlock whose Tag is a translation key (config/lang/*.json),
+     filled at runtime by Update-ZText. Tags starting with "tip." set a ToolTip instead. -->
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="1180" Height="760" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen" FontSize="14"
+        Background="{DynamicResource Bg}" Foreground="{DynamicResource Text}"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <!-- Logo, redrawn from assets/zenith-icon.svg (WPF cannot read SVG). -->
+    <DrawingImage x:Key="Logo">
+      <DrawingImage.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Geometry="M0,0 L512,0 512,512 0,512 Z" Brush="Transparent"/>
+          <GeometryDrawing>
+            <GeometryDrawing.Geometry><RectangleGeometry Rect="16,16,480,480" RadiusX="116" RadiusY="116"/></GeometryDrawing.Geometry>
+            <GeometryDrawing.Brush>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0" Color="#1E293B"/><GradientStop Offset="1" Color="#0B1220"/>
+              </LinearGradientBrush>
+            </GeometryDrawing.Brush>
+          </GeometryDrawing>
+          <DrawingGroup>
+            <DrawingGroup.ClipGeometry><RectangleGeometry Rect="16,16,480,480" RadiusX="116" RadiusY="116"/></DrawingGroup.ClipGeometry>
+            <GeometryDrawing>
+              <GeometryDrawing.Geometry><EllipseGeometry Center="256,168" RadiusX="120" RadiusY="120"/></GeometryDrawing.Geometry>
+              <GeometryDrawing.Brush>
+                <RadialGradientBrush>
+                  <GradientStop Offset="0" Color="#73FBBF24"/><GradientStop Offset="1" Color="#00FBBF24"/>
+                </RadialGradientBrush>
+              </GeometryDrawing.Brush>
+            </GeometryDrawing>
+            <GeometryDrawing>
+              <GeometryDrawing.Geometry><EllipseGeometry Center="256,168" RadiusX="58" RadiusY="58"/></GeometryDrawing.Geometry>
+              <GeometryDrawing.Brush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                  <GradientStop Offset="0" Color="#FDE68A"/><GradientStop Offset="0.55" Color="#FBBF24"/><GradientStop Offset="1" Color="#F59E0B"/>
+                </LinearGradientBrush>
+              </GeometryDrawing.Brush>
+            </GeometryDrawing>
+            <GeometryDrawing Brush="#475569" Geometry="M60,420 L190,262 248,330 330,238 470,420 Z"/>
+            <GeometryDrawing Geometry="M110,430 L256,236 402,430 Z">
+              <GeometryDrawing.Brush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                  <GradientStop Offset="0" Color="#F8FAFC"/><GradientStop Offset="1" Color="#CBD5E1"/>
+                </LinearGradientBrush>
+              </GeometryDrawing.Brush>
+            </GeometryDrawing>
+            <GeometryDrawing Brush="#8C94A3B8" Geometry="M256,236 L402,430 256,430 Z"/>
+            <GeometryDrawing Brush="#FFFFFF" Geometry="M256,236 L292,284 272,276 256,296 240,276 220,284 Z"/>
+            <GeometryDrawing Brush="#0B1220" Geometry="M16,426 L496,426 496,496 16,496 Z"/>
+          </DrawingGroup>
+          <GeometryDrawing Brush="#F59E0B">
+            <GeometryDrawing.Geometry><RectangleGeometry Rect="150,440,212,12" RadiusX="6" RadiusY="6"/></GeometryDrawing.Geometry>
+          </GeometryDrawing>
+        </DrawingGroup>
+      </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <Style x:Key="Icon" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="GroupName" Value="Nav"/>
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid Margin="8,1">
+              <Border x:Name="bg" CornerRadius="6" Background="Transparent" Padding="12,8">
+                <ContentPresenter/>
+              </Border>
+              <Border x:Name="pill" Width="3" Height="16" CornerRadius="2" HorizontalAlignment="Left"
+                      Background="{DynamicResource Accent}" Visibility="Collapsed"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bg" Property="Background" Value="{DynamicResource Hover}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="bg" Property="Background" Value="{DynamicResource Selected}"/>
+                <Setter TargetName="pill" Property="Visibility" Value="Visible"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Seg" TargetType="RadioButton">
+      <Setter Property="GroupName" Value="Mode"/>
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="bg" CornerRadius="5" Padding="12,5" Background="Transparent">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="bg" Property="Background" Value="{DynamicResource Selected}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Btn" TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="Background" Value="{DynamicResource Surface}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Border}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" CornerRadius="6" Padding="14,7" BorderThickness="1"
+                    Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource Btn}">
+      <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+      <Setter Property="Background" Value="{DynamicResource Accent}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="232"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- Sidebar (moves to the right automatically when FlowDirection is RightToLeft) -->
+    <DockPanel Grid.Column="0" Background="{DynamicResource Sidebar}">
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="20,20,20,16">
+        <Image Source="{StaticResource Logo}" Width="32" Height="32"/>
+        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+          <TextBlock Tag="app.brand" FontWeight="SemiBold" FontSize="16"/>
+          <TextBlock Tag="app.brandSub" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
+        </StackPanel>
+      </StackPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="NavPanel">
+          <RadioButton Style="{StaticResource Nav}" Tag="home" IsChecked="True"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE80F;"/><TextBlock Tag="nav.home" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="apps"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE71D;"/><TextBlock Tag="nav.apps" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="debloat"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;"/><TextBlock Tag="nav.debloat" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="tweaks"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE9E9;"/><TextBlock Tag="nav.tweaks" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="performance"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE945;"/><TextBlock Tag="nav.performance" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="network"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE968;"/><TextBlock Tag="nav.network" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="office"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8A5;"/><TextBlock Tag="nav.office" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="features"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8F1;"/><TextBlock Tag="nav.features" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="updates"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE895;"/><TextBlock Tag="nav.updates" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="tools"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE90F;"/><TextBlock Tag="nav.tools" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="profiles"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE77B;"/><TextBlock Tag="nav.profiles" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="log"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE81C;"/><TextBlock Tag="nav.log" Margin="12,0,0,0"/></StackPanel></RadioButton>
+          <RadioButton Style="{StaticResource Nav}" Tag="settings"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE713;"/><TextBlock Tag="nav.settings" Margin="12,0,0,0"/></StackPanel></RadioButton>
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+
+    <DockPanel Grid.Column="1">
+      <!-- Top bar -->
+      <Grid DockPanel.Dock="Top" Margin="24,16,24,8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" MaxWidth="420" HorizontalAlignment="Stretch" CornerRadius="6" BorderThickness="1"
+                Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+          <Grid Margin="10,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="14" Foreground="{DynamicResource TextMuted}"/>
+            <TextBox x:Name="SearchBox" Grid.Column="1" Margin="8,0,0,0" Padding="0,7" BorderThickness="0" Background="Transparent"
+                     Foreground="{DynamicResource Text}" CaretBrush="{DynamicResource Text}" VerticalContentAlignment="Center"/>
+            <TextBlock Grid.Column="1" Margin="10,0,0,0" Tag="top.search" IsHitTestVisible="False" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextMuted}">
+              <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Visibility" Value="Collapsed"/>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Text.IsEmpty, ElementName=SearchBox}" Value="True">
+                      <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </TextBlock.Style>
+            </TextBlock>
+          </Grid>
+        </Border>
+        <Border Grid.Column="1" Margin="12,0" Padding="3" CornerRadius="7" BorderThickness="1"
+                Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+          <StackPanel Orientation="Horizontal">
+            <RadioButton x:Name="ModeBasic" Style="{StaticResource Seg}" IsChecked="True"><TextBlock Tag="top.basic"/></RadioButton>
+            <RadioButton x:Name="ModeAdvanced" Style="{StaticResource Seg}"><TextBlock Tag="top.advanced"/></RadioButton>
+          </StackPanel>
+        </Border>
+        <Button x:Name="ThemeButton" Grid.Column="2" Style="{StaticResource Btn}" Tag="tip.theme" Margin="0,0,12,0">
+          <TextBlock Style="{StaticResource Icon}" Text="&#xE793;"/>
+        </Button>
+        <ComboBox x:Name="LangBox" Grid.Column="3" MinWidth="130" VerticalContentAlignment="Center"
+                  DisplayMemberPath="Name" SelectedValuePath="Code" Tag="tip.language"/>
+      </Grid>
+
+      <!-- Page -->
+      <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="24,8,24,16">
+        <StackPanel>
+          <TextBlock x:Name="PageTitle" FontSize="26" FontWeight="SemiBold" Margin="0,0,0,16"/>
+          <ContentControl x:Name="PageHost" Focusable="False"/>
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+
+    <!-- Bottom bar -->
+    <Border Grid.Row="1" Grid.ColumnSpan="2" BorderThickness="0,1,0,0" Padding="24,12"
+            Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Name="SelCount" VerticalAlignment="Center" Foreground="{DynamicResource TextMuted}"/>
+        <StackPanel Grid.Column="1" Margin="24,0" VerticalAlignment="Center">
+          <TextBlock x:Name="StatusText" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4"/>
+          <ProgressBar x:Name="Progress" Height="4" Minimum="0" Maximum="100" Value="0" BorderThickness="0"
+                       Foreground="{DynamicResource Accent}" Background="{DynamicResource Border}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal">
+          <Button x:Name="RevertButton" Style="{StaticResource Btn}" IsEnabled="False" Margin="0,0,8,0"><TextBlock Tag="bottom.revert"/></Button>
+          <Button x:Name="ClearButton" Style="{StaticResource Btn}" IsEnabled="False" Margin="0,0,8,0"><TextBlock Tag="bottom.clear"/></Button>
+          <Button x:Name="ApplyButton" Style="{StaticResource Primary}" IsEnabled="False"><TextBlock Tag="bottom.apply"/></Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

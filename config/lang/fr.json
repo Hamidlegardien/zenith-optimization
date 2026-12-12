@@ -1,0 +1,59 @@
+{
+  "lang.name": "Français",
+  "lang.rtl": "false",
+  "lang.font": "Segoe UI Variable Text, Segoe UI",
+
+  "app.title": "Zenith Optimization",
+  "app.brand": "ZENITH",
+  "app.brandSub": "OPTIMIZATION",
+  "app.slogan": "Windows, à son meilleur niveau.",
+
+  "nav.home": "Accueil",
+  "nav.apps": "Applications",
+  "nav.debloat": "Debloat",
+  "nav.tweaks": "Optimisations",
+  "nav.performance": "Performance",
+  "nav.network": "Réseau",
+  "nav.office": "Office",
+  "nav.features": "Fonctionnalités",
+  "nav.updates": "Mises à jour",
+  "nav.tools": "Outils",
+  "nav.profiles": "Profils",
+  "nav.log": "Journal",
+  "nav.settings": "Paramètres",
+
+  "top.search": "Rechercher des apps et des optimisations",
+  "top.basic": "Basique",
+  "top.advanced": "Avancé",
+  "tip.theme": "Basculer thème clair / sombre",
+  "tip.language": "Langue",
+
+  "bottom.selected": "{0} changements sélectionnés",
+  "bottom.ready": "Prêt",
+  "bottom.apply": "Appliquer",
+  "bottom.clear": "Annuler la sélection",
+  "bottom.revert": "Revenir en arrière",
+
+  "page.soon": "Cette section arrive dans une prochaine version.",
+
+  "home.welcome": "Bienvenue dans Zenith",
+  "home.system": "Système",
+  "home.os": "Windows",
+  "home.version": "Version",
+  "home.build": "Build",
+  "home.arch": "Architecture",
+  "home.admin": "Administrateur",
+
+  "common.yes": "Oui",
+  "common.no": "Non",
+
+  "console.elevating": "Les droits administrateur sont nécessaires. Relance de Zenith en administrateur...",
+  "console.elevationFailed": "Impossible de relancer en administrateur : {0}",
+  "console.oldPowerShell": "PowerShell 5.1 ou plus récent est requis.",
+  "console.oldBuild": "Cette build de Windows ({0}) est antérieure à Windows 10 22H2 et n'est pas prise en charge. Certaines fonctions peuvent ne pas marcher.",
+  "console.unsupportedArch": "Architecture non prise en charge : {0}. Zenith fonctionne sur x64 et ARM64.",
+  "console.noWinget": "winget est introuvable. Installe « Programme d'installation d'application » depuis le Microsoft Store pour utiliser l'installateur d'applications.",
+  "console.uiError": "Zenith s'est arrêté à cause d'une erreur : {0}",
+  "console.logFile": "Fichier journal : {0}",
+  "console.pressEnter": "Appuie sur Entrée pour fermer"
+}

@@ -1,0 +1,59 @@
+{
+  "lang.name": "العربية",
+  "lang.rtl": "true",
+  "lang.font": "Segoe UI",
+
+  "app.title": "Zenith Optimization",
+  "app.brand": "ZENITH",
+  "app.brandSub": "OPTIMIZATION",
+  "app.slogan": "ويندوز في أفضل حالاته.",
+
+  "nav.home": "الرئيسية",
+  "nav.apps": "التطبيقات",
+  "nav.debloat": "إزالة البرامج غير الضرورية",
+  "nav.tweaks": "التحسينات",
+  "nav.performance": "الأداء",
+  "nav.network": "الشبكة",
+  "nav.office": "أوفيس",
+  "nav.features": "الميزات",
+  "nav.updates": "التحديثات",
+  "nav.tools": "الأدوات",
+  "nav.profiles": "الملفات الشخصية",
+  "nav.log": "السجل",
+  "nav.settings": "الإعدادات",
+
+  "top.search": "ابحث في التطبيقات والتحسينات",
+  "top.basic": "أساسي",
+  "top.advanced": "متقدم",
+  "tip.theme": "التبديل بين الوضع الفاتح والداكن",
+  "tip.language": "اللغة",
+
+  "bottom.selected": "التغييرات المحددة: {0}",
+  "bottom.ready": "جاهز",
+  "bottom.apply": "تطبيق",
+  "bottom.clear": "إلغاء التحديد",
+  "bottom.revert": "التراجع عن التغييرات",
+
+  "page.soon": "سيتوفر هذا القسم في إصدار قادم.",
+
+  "home.welcome": "مرحبًا بك في Zenith",
+  "home.system": "النظام",
+  "home.os": "ويندوز",
+  "home.version": "الإصدار",
+  "home.build": "رقم البنية",
+  "home.arch": "المعمارية",
+  "home.admin": "مسؤول",
+
+  "common.yes": "نعم",
+  "common.no": "لا",
+
+  "console.elevating": "تلزم صلاحيات المسؤول. جارٍ إعادة تشغيل Zenith كمسؤول...",
+  "console.elevationFailed": "تعذّرت إعادة التشغيل كمسؤول: {0}",
+  "console.oldPowerShell": "يلزم PowerShell 5.1 أو أحدث.",
+  "console.oldBuild": "إصدار ويندوز هذا ({0}) أقدم من Windows 10 22H2 وغير مدعوم. قد لا تعمل بعض الميزات.",
+  "console.unsupportedArch": "معمارية غير مدعومة: {0}. يدعم Zenith معماريتي x64 وARM64.",
+  "console.noWinget": "لم يتم العثور على winget. ثبّت \"App Installer\" من Microsoft Store لاستخدام مثبّت التطبيقات.",
+  "console.uiError": "توقف Zenith بسبب خطأ: {0}",
+  "console.logFile": "ملف السجل: {0}",
+  "console.pressEnter": "اضغط Enter للإغلاق"
+}

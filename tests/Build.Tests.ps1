@@ -1,0 +1,64 @@
+BeforeAll {
+    . "$PSScriptRoot/TestHelper.ps1"
+    $script:out = Join-Path $env:ZENITH_DATA 'zenith.ps1'
+}
+AfterAll { Remove-Item -LiteralPath $env:ZENITH_DATA -Recurse -Force -ErrorAction SilentlyContinue }
+
+Describe 'Sources' {
+    It 'keeps every .ps1 ASCII (PS 5.1 reads BOM-less files as ANSI)' {
+        $bad = Get-ChildItem -LiteralPath $script:ZRoot -Recurse -Filter *.ps1 |
+            Where-Object { $_.FullName -notmatch '\\zenith\.ps1$' -and [IO.File]::ReadAllText($_.FullName) -match '[^\x00-\x7F]' }
+        $bad.Name | Should -BeNullOrEmpty
+    }
+    It 'has complete fr / en / ar translations' {
+        & (Join-Path $script:ZRoot 'tools/Check-Translations.ps1') | Out-Null
+        $LASTEXITCODE | Should -Be 0
+    }
+}
+
+Describe 'Compile.ps1' {
+    BeforeAll { & (Join-Path $script:ZRoot 'Compile.ps1') -Output $script:out -Version 'test' | Out-Null }
+    It 'produces a script that parses' {
+        $errors = $null
+        [void][Management.Automation.Language.Parser]::ParseFile($script:out, [ref]$null, [ref]$errors)
+        $errors | Should -BeNullOrEmpty
+    }
+    It 'embeds every language file' {
+        Get-Content -LiteralPath $script:out -Raw | Should -Match "'config/lang/ar.json' = "
+    }
+}
+
+Describe 'Main window' {
+    BeforeAll {
+        Import-ZLanguage 'fr'
+        $script:w = New-ZMainWindow
+    }
+    It 'loads the XAML and finds every named control' {
+        $script:ZControls.Values | Where-Object { $null -eq $_ } | Should -BeNullOrEmpty
+    }
+    It 'translates labels' {
+        $w.Title | Should -Be 'Zenith Optimization'
+        $script:ZControls.PageTitle.Text | Should -Be 'Accueil'
+    }
+    It 'switches to Arabic in right-to-left' {
+        Set-ZUILanguage 'ar'
+        $w.FlowDirection | Should -Be 'RightToLeft'
+        Set-ZUILanguage 'fr'
+        $w.FlowDirection | Should -Be 'LeftToRight'
+    }
+    It 'switches theme' {
+        Set-ZTheme 'Light'; $w.Resources.MergedDictionaries[0]['Bg'].Color.ToString() | Should -Be '#FFF8FAFC'
+        Set-ZTheme 'Dark'; $w.Resources.MergedDictionaries[0]['Bg'].Color.ToString() | Should -Be '#FF0F172A'
+    }
+    It 'opens every sidebar page without error' {
+        foreach ($rb in $script:ZControls.NavPanel.Children) {
+            $rb.IsChecked = $true
+            $script:ZCurrentPage | Should -Be $rb.Tag
+            $script:ZControls.PageTitle.Text | Should -Not -Match '^nav\.'
+        }
+    }
+    It 'fills the home page' {
+        Show-ZPage 'home'
+        $script:ZControls.PageHost.Content.FindName('HomeBuild').Text | Should -Match '^\d+\.\d+$'
+    }
+}

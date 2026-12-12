@@ -1,0 +1,119 @@
+$script:ZWindow = $null
+$script:ZControls = @{}
+$script:ZTheme = 'Dark'
+$script:ZCurrentPage = 'home'
+
+function Update-ZText {
+    # Fill every TextBlock whose Tag is a translation key; "tip.*" tags become tooltips.
+    param([Parameter(Mandatory)]$Root)
+    foreach ($child in [Windows.LogicalTreeHelper]::GetChildren($Root)) {
+        if ($child -isnot [Windows.DependencyObject]) { continue }
+        if ($child -is [Windows.FrameworkElement] -and $child.Tag -is [string]) {
+            if ($child.Tag.StartsWith('tip.')) { $child.ToolTip = Get-ZString $child.Tag }
+            elseif ($child -is [Windows.Controls.TextBlock]) { $child.Text = Get-ZString $child.Tag }
+        }
+        Update-ZText $child
+    }
+}
+
+function Get-ZSystemTheme {
+    $v = (Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction SilentlyContinue).AppsUseLightTheme
+    if ($v -eq 0) { 'Dark' } else { 'Light' }
+}
+
+function Set-ZTheme {
+    param([Parameter(Mandatory)][ValidateSet('Light', 'Dark')][string]$Theme)
+    $dict = [Windows.Markup.XamlReader]::Parse((Get-ZResource "xaml/themes/$Theme.xaml"))
+    $merged = $script:ZWindow.Resources.MergedDictionaries
+    $merged.Clear()
+    $merged.Add($dict)
+    $script:ZTheme = $Theme
+}
+
+function Set-ZUILanguage {
+    param([Parameter(Mandatory)][string]$Lang)
+    Import-ZLanguage $Lang
+    $w = $script:ZWindow
+    $w.Title = Get-ZString 'app.title'
+    # Mirrors the whole layout (sidebar goes right); technical values keep FlowDirection=LeftToRight in XAML.
+    $w.FlowDirection = if (Test-ZRtl) { 'RightToLeft' } else { 'LeftToRight' }
+    $w.FontFamily = [Windows.Media.FontFamily]::new((Get-ZString 'lang.font'))
+    Update-ZText $w
+    $script:ZControls.SelCount.Text = (Get-ZString 'bottom.selected') -f 0
+    $script:ZControls.StatusText.Text = Get-ZString 'bottom.ready'
+    Show-ZPage $script:ZCurrentPage
+}
+
+function Show-ZPage {
+    param([Parameter(Mandatory)][string]$Id)
+    $script:ZCurrentPage = $Id
+    $script:ZControls.PageTitle.Text = Get-ZString "nav.$Id"
+    $xaml = Get-ZResource "xaml/pages/$Id.xaml" -Optional
+    if ($xaml) {
+        $page = [Windows.Markup.XamlReader]::Parse($xaml)
+        Update-ZText $page
+        $init = Get-Command "Initialize-Z$($Id)Page" -ErrorAction SilentlyContinue
+        if ($init) { & $init $page }
+    }
+    else {
+        $page = [Windows.Controls.TextBlock]::new()
+        $page.Text = Get-ZString 'page.soon'
+        $page.SetResourceReference([Windows.Controls.TextBlock]::ForegroundProperty, 'TextMuted')
+    }
+    $script:ZControls.PageHost.Content = $page
+}
+
+function ConvertTo-ZBitmap {
+    param([Parameter(Mandatory)][Windows.Media.ImageSource]$Image, [int]$Size = 64)
+    $dv = [Windows.Media.DrawingVisual]::new()
+    $dc = $dv.RenderOpen()
+    $dc.DrawImage($Image, [Windows.Rect]::new(0, 0, $Size, $Size))
+    $dc.Close()
+    $bmp = [Windows.Media.Imaging.RenderTargetBitmap]::new($Size, $Size, 96, 96, [Windows.Media.PixelFormats]::Pbgra32)
+    $bmp.Render($dv)
+    $bmp
+}
+
+function New-ZMainWindow {
+    # Builds and wires the window without showing it (tests use this too).
+    Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
+    $w = [Windows.Markup.XamlReader]::Parse((Get-ZResource 'xaml/MainWindow.xaml'))
+    $script:ZWindow = $w
+    $script:ZControls = @{}
+    foreach ($n in 'NavPanel', 'SearchBox', 'ModeBasic', 'ModeAdvanced', 'ThemeButton', 'LangBox', 'PageTitle',
+        'PageHost', 'SelCount', 'StatusText', 'Progress', 'ApplyButton', 'ClearButton', 'RevertButton') {
+        $script:ZControls[$n] = $w.FindName($n)
+    }
+    $w.Icon = ConvertTo-ZBitmap $w.Resources['Logo']
+
+    $pref = Get-ZSetting 'theme' 'system'
+    Set-ZTheme $(if ($pref -in 'Light', 'Dark') { $pref } else { Get-ZSystemTheme })
+    $script:ZControls.ThemeButton.Add_Click({
+            $t = if ($script:ZTheme -eq 'Dark') { 'Light' } else { 'Dark' }
+            Set-ZTheme $t
+            Set-ZSetting 'theme' $t
+        })
+
+    $script:ZControls.LangBox.ItemsSource = @(foreach ($code in Get-ZAvailableLanguage) {
+            [pscustomobject]@{ Code = $code; Name = (ConvertFrom-ZJsonHash (Get-ZResource "config/lang/$code.json"))['lang.name'] }
+        })
+    Set-ZUILanguage $script:ZLang
+    $script:ZControls.LangBox.SelectedValue = $script:ZLang
+    $script:ZControls.LangBox.Add_SelectionChanged({
+            $code = $script:ZControls.LangBox.SelectedValue
+            if ($code -and $code -ne $script:ZLang) {
+                Set-ZUILanguage $code
+                Set-ZSetting 'language' $code
+                Write-ZLog "Language set to $code"
+            }
+        })
+
+    foreach ($rb in $script:ZControls.NavPanel.Children) {
+        $rb.Add_Checked({ param($s) Show-ZPage $s.Tag })
+    }
+    $w
+}
+
+function Show-ZMainWindow {
+    (New-ZMainWindow).ShowDialog() | Out-Null
+}

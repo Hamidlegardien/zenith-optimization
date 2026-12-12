@@ -1,0 +1,59 @@
+{
+  "lang.name": "English",
+  "lang.rtl": "false",
+  "lang.font": "Segoe UI Variable Text, Segoe UI",
+
+  "app.title": "Zenith Optimization",
+  "app.brand": "ZENITH",
+  "app.brandSub": "OPTIMIZATION",
+  "app.slogan": "Windows, at its best.",
+
+  "nav.home": "Home",
+  "nav.apps": "Applications",
+  "nav.debloat": "Debloat",
+  "nav.tweaks": "Tweaks",
+  "nav.performance": "Performance",
+  "nav.network": "Network",
+  "nav.office": "Office",
+  "nav.features": "Features",
+  "nav.updates": "Updates",
+  "nav.tools": "Tools",
+  "nav.profiles": "Profiles",
+  "nav.log": "Log",
+  "nav.settings": "Settings",
+
+  "top.search": "Search apps and tweaks",
+  "top.basic": "Basic",
+  "top.advanced": "Advanced",
+  "tip.theme": "Switch light / dark theme",
+  "tip.language": "Language",
+
+  "bottom.selected": "{0} changes selected",
+  "bottom.ready": "Ready",
+  "bottom.apply": "Apply",
+  "bottom.clear": "Clear selection",
+  "bottom.revert": "Undo changes",
+
+  "page.soon": "This section is coming in a future version.",
+
+  "home.welcome": "Welcome to Zenith",
+  "home.system": "System",
+  "home.os": "Windows",
+  "home.version": "Version",
+  "home.build": "Build",
+  "home.arch": "Architecture",
+  "home.admin": "Administrator",
+
+  "common.yes": "Yes",
+  "common.no": "No",
+
+  "console.elevating": "Administrator rights are required. Restarting Zenith as administrator...",
+  "console.elevationFailed": "Could not restart as administrator: {0}",
+  "console.oldPowerShell": "PowerShell 5.1 or later is required.",
+  "console.oldBuild": "This Windows build ({0}) is older than Windows 10 22H2 and is not supported. Some features may not work.",
+  "console.unsupportedArch": "Unsupported architecture: {0}. Zenith supports x64 and ARM64.",
+  "console.noWinget": "winget was not found. Install \"App Installer\" from the Microsoft Store to use the application installer.",
+  "console.uiError": "Zenith stopped because of an error: {0}",
+  "console.logFile": "Log file: {0}",
+  "console.pressEnter": "Press Enter to close"
+}
