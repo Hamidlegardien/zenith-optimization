@@ -1,5 +1,14 @@
 # Changelog
 
+## [Non publié] — Phase 5 : Office, fonctionnalités, outils, licence
+
+### Ajouté
+- Module 7 — Office officiel : 8 produits, x64 / x86, installation rapide (installateur Click-to-Run de Microsoft, langues en Language Packs) ou personnalisée (Office Deployment Tool : canal, applis exclues, plusieurs langues, MatchOS, suppression des anciennes versions, mises à jour), aperçu et export du XML, image hors ligne (vérifiée avant téléchargement), désinstallation. Chaque installateur est refusé s'il n'est pas signé par Microsoft. Aucune activation : connexion au compte ou clé de l'utilisateur.
+- Module 9 — Licence Windows en lecture seule : état, canal, fin de clé, clé OEM du BIOS masquée ; Paramètres > Activation, saisie de sa propre clé (slmgr /ipk + /ato), clé du BIOS. Les clés ne sont jamais journalisées.
+- Module 10 — Fonctionnalités Windows : WSL 2, Hyper-V, Windows Sandbox, .NET 3.5, DirectPlay, client NFS, Telnet, SMB 1.0 (avertissement), Imprimer en PDF, IIS, multimédia ; indisponibles grisées (édition Famille).
+- Module 11 — Outils : nettoyage avec estimation et espace récupéré (temporaires, cache Windows Update, Optimisation de la distribution, corbeille, miniatures, journaux, Windows.old via le Nettoyage de disque, DISM, ResetBase en expert), réparation (SFC, DISM, chkdsk au démarrage, cache d'icônes, Store, Explorateur), liens officiels des pilotes GPU détectés, sauvegarde des pilotes, raccourcis vers les outils classiques, rapport système HTML et rapport de batterie.
+- Le nettoyage ne suit jamais une jonction ou un lien symbolique.
+
 ## [Non publié] — Phase 4 : performance, réseau, Windows Update
 
 ### Ajouté

@@ -4,7 +4,7 @@
 
 Utilitaire d'optimisation pour **Windows 10 22H2** et **Windows 11 23H2 / 24H2 / 25H2** : installation d'applications, debloat, confidentialité, performance, réseau, Office officiel… avec un vrai système d'annulation.
 
-> ⚠️ **Projet en cours — Phase 4.** Disponibles : applications, debloat, confidentialité, personnalisation, performance, réseau (DNS, Wake-on-LAN) et Windows Update. Office, fonctionnalités Windows, outils et licence arrivent en Phase 5.
+> ⚠️ **Projet en cours — Phase 5.** Tous les modules sont disponibles. Restent pour la Phase 6 : profils et presets, mode ligne de commande, page Journal, tableau de bord complet, version .exe.
 
 ## Lancement en une ligne
 
@@ -69,9 +69,12 @@ functions/debloat Apps préinstallées (liste protégée), OneDrive, Edge
 functions/performance Plans et réglages powercfg, démarrage, session de jeu
 functions/network DNS, DoH, latence, reset, Wake-on-LAN
 functions/updates Pause, réparation, version cible de Windows Update
+functions/office Office officiel (Click-to-Run, ODT), téléchargements signés
+functions/features Fonctionnalités Windows facultatives
+functions/tools  Nettoyage, réparation, pilotes, rapports, licence (lecture seule)
 functions/ui     Fenêtre WPF, navigation, pages, dialogues
 xaml/            MainWindow, thèmes clair/sombre, pages, dialogues
-config/          tweaks.json, applications.json, appx.json, dns.json, lang/ (fr, en, ar)
+config/          tweaks.json, applications.json, appx.json, dns.json, office.json, office-languages.json, features.json, lang/
 tools/           Check-Translations, Serve
 tests/           Tests Pester
 ```

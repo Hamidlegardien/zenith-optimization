@@ -1,0 +1,10 @@
+<!-- Windows features page (functions/ui/FeaturesPage.ps1). -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextBlock Tag="features.intro" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,12"/>
+  <TextBlock x:Name="ScanText" Tag="features.scanning" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,8"/>
+  <StackPanel x:Name="FeatureList" Margin="0,0,0,12"/>
+  <Button x:Name="ApplyFeaturesButton" Style="{DynamicResource Primary}" HorizontalAlignment="Left" IsEnabled="False">
+    <TextBlock Tag="features.apply" Margin="6,2"/>
+  </Button>
+</StackPanel>

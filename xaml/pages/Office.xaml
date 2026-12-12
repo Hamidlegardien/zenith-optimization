@@ -1,0 +1,71 @@
+<!-- Office page (functions/ui/OfficePage.ps1). Official Microsoft downloads only, no activation tools. -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextBlock Tag="office.intro" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,12"/>
+
+  <TextBlock Tag="office.product" FontWeight="SemiBold" Margin="0,0,0,6"/>
+  <WrapPanel x:Name="ProductList" Margin="0,0,0,12"/>
+
+  <WrapPanel Margin="0,0,0,12">
+    <TextBlock Tag="office.arch" VerticalAlignment="Center" Margin="0,0,8,0"/>
+    <RadioButton x:Name="ArchX64" GroupName="Arch" IsChecked="True" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="{DynamicResource Text}">
+      <TextBlock Tag="office.x64"/>
+    </RadioButton>
+    <RadioButton x:Name="ArchX86" GroupName="Arch" Margin="0,0,32,0" VerticalAlignment="Center" Foreground="{DynamicResource Text}">x86</RadioButton>
+    <TextBlock Tag="office.mode" VerticalAlignment="Center" Margin="0,0,8,0"/>
+    <RadioButton x:Name="ModeQuick" GroupName="OfficeMode" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="{DynamicResource Text}">
+      <TextBlock Tag="office.quick"/>
+    </RadioButton>
+    <RadioButton x:Name="ModeOdt" GroupName="OfficeMode" VerticalAlignment="Center" Foreground="{DynamicResource Text}">
+      <TextBlock Tag="office.custom"/>
+    </RadioButton>
+  </WrapPanel>
+
+  <Grid Margin="0,0,0,12">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <StackPanel Margin="0,0,24,0">
+      <TextBlock Tag="office.mainLang" FontWeight="SemiBold" Margin="0,0,0,6"/>
+      <ComboBox x:Name="MainLang" Width="260" DisplayMemberPath="name" SelectedValuePath="code"/>
+    </StackPanel>
+    <StackPanel Grid.Column="1">
+      <TextBlock Tag="office.extraLang" FontWeight="SemiBold" Margin="0,0,0,6"/>
+      <TextBox x:Name="LangSearch" Width="260" HorizontalAlignment="Left" Padding="4" Margin="0,0,0,4"/>
+      <Border Width="260" Height="130" HorizontalAlignment="Left" BorderThickness="1" BorderBrush="{DynamicResource Border}" CornerRadius="4">
+        <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="ExtraLang" Margin="6,4"/></ScrollViewer>
+      </Border>
+    </StackPanel>
+  </Grid>
+
+  <Border x:Name="OdtPanel" CornerRadius="8" Padding="16" Margin="0,0,0,12" BorderThickness="1"
+          Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+    <StackPanel>
+      <WrapPanel Margin="0,0,0,8">
+        <TextBlock Tag="office.channel" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <ComboBox x:Name="Channel" Width="200"/>
+      </WrapPanel>
+      <TextBlock Tag="office.exclude" FontWeight="SemiBold" Margin="0,0,0,6"/>
+      <WrapPanel x:Name="ExcludeList" Margin="0,0,0,8"/>
+      <WrapPanel>
+        <CheckBox x:Name="RemoveMsi" Margin="0,0,16,0" Foreground="{DynamicResource Text}"><TextBlock Tag="office.removeMsi"/></CheckBox>
+        <CheckBox x:Name="AutoUpdate" IsChecked="True" Foreground="{DynamicResource Text}"><TextBlock Tag="office.autoUpdate"/></CheckBox>
+      </WrapPanel>
+    </StackPanel>
+  </Border>
+
+  <WrapPanel Margin="0,0,0,12">
+    <CheckBox x:Name="Shortcuts" IsChecked="True" Margin="0,0,16,0" Foreground="{DynamicResource Text}"><TextBlock Tag="office.shortcuts"/></CheckBox>
+    <CheckBox x:Name="CloseApps" IsChecked="True" Foreground="{DynamicResource Text}"><TextBlock Tag="office.closeApps"/></CheckBox>
+  </WrapPanel>
+
+  <WrapPanel Margin="0,0,0,12">
+    <Button x:Name="InstallButton" Style="{DynamicResource Primary}" Margin="0,0,8,8"><TextBlock Tag="office.install" Margin="6,2"/></Button>
+    <Button x:Name="PreviewButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="office.preview"/></Button>
+    <Button x:Name="ExportButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="office.export"/></Button>
+    <Button x:Name="ImageButton" Style="{DynamicResource Btn}" Margin="0,0,24,8"><TextBlock Tag="office.image"/></Button>
+    <Button x:Name="UninstallButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="office.uninstall"/></Button>
+  </WrapPanel>
+
+  <Border CornerRadius="8" Padding="16,10" BorderThickness="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+    <TextBlock x:Name="LicenseNote" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}"/>
+  </Border>
+</StackPanel>

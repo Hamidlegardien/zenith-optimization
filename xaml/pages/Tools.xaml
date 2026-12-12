@@ -1,0 +1,40 @@
+<!-- Tools page (functions/ui/ToolsPage.ps1): cleanup, repair, drivers, shortcuts, reports, licence. -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextBlock Tag="tools.cleanTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+  <StackPanel x:Name="CleanList" Margin="0,0,0,8"/>
+  <WrapPanel Margin="0,0,0,16">
+    <Button x:Name="MeasureButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="tools.measure"/></Button>
+    <Button x:Name="CleanButton" Style="{DynamicResource Primary}" Margin="0,0,8,8"><TextBlock Tag="tools.clean"/></Button>
+  </WrapPanel>
+
+  <TextBlock Tag="tools.repairTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+  <WrapPanel x:Name="RepairList" Margin="0,0,0,16"/>
+
+  <TextBlock Tag="tools.driversTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+  <WrapPanel x:Name="DriverList" Margin="0,0,0,16"/>
+
+  <TextBlock Tag="tools.shortcutsTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+  <WrapPanel x:Name="ShortcutList" Margin="0,0,0,16"/>
+
+  <TextBlock Tag="tools.reportsTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+  <WrapPanel Margin="0,0,0,16">
+    <Button x:Name="SystemReportButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="tools.systemReport"/></Button>
+    <Button x:Name="BatteryReportButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="tools.batteryReport"/></Button>
+  </WrapPanel>
+
+  <Border CornerRadius="8" Padding="16" BorderThickness="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+    <StackPanel>
+      <TextBlock Tag="license.title" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+      <TextBlock x:Name="LicenseStatus" Tag="license.loading" TextWrapping="Wrap" Margin="0,0,0,4"/>
+      <TextBlock x:Name="LicenseDetails" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left"
+                 Foreground="{DynamicResource TextMuted}" Margin="0,0,0,10"/>
+      <WrapPanel>
+        <Button x:Name="ActivationSettingsButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="license.openSettings"/></Button>
+        <Button x:Name="EnterKeyButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="license.enterKey"/></Button>
+        <Button x:Name="OemKeyButton" Style="{DynamicResource Btn}" Margin="0,0,8,8" Visibility="Collapsed"><TextBlock Tag="license.useOem"/></Button>
+      </WrapPanel>
+      <TextBlock Tag="license.note" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextMuted}"/>
+    </StackPanel>
+  </Border>
+</StackPanel>
