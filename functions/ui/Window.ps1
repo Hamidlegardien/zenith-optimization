@@ -48,6 +48,8 @@ function Show-ZPage {
     param([Parameter(Mandatory)][string]$Id)
     $script:ZCurrentPage = $Id
     $script:ZTweaksPage = $null
+    $script:ZAppsPage = $null
+    $script:ZDebloatPage = $null
     $script:ZControls.PageTitle.Text = Get-ZString "nav.$Id"
     $xaml = Get-ZResource "xaml/pages/$Id.xaml" -Optional
     if ($xaml) {
@@ -62,6 +64,19 @@ function Show-ZPage {
         $page.SetResourceReference([Windows.Controls.TextBlock]::ForegroundProperty, 'TextMuted')
     }
     $script:ZControls.PageHost.Content = $page
+}
+
+function Invoke-ZSearch {
+    # Global search: filters the current list page; from any other page, jumps to the first page with a match.
+    $q = $script:ZControls.SearchBox.Text.Trim()
+    switch ($script:ZCurrentPage) {
+        'tweaks' { Update-ZTweakList; return }
+        'apps' { Update-ZAppList; return }
+        'debloat' { Update-ZTweakList; Update-ZAppxList; return }
+    }
+    if (-not $q) { return }
+    $target = if (Get-ZApp | Where-Object { Test-ZTextMatch @($_.name) $q }) { 'apps' } else { 'tweaks' }
+    ($script:ZControls.NavPanel.Children | Where-Object Tag -EQ $target).IsChecked = $true
 }
 
 function ConvertTo-ZBitmap {
@@ -120,18 +135,13 @@ function New-ZMainWindow {
     $script:ZControls.ModeBasic.Add_Checked({ Set-ZMode 'basic' })
     $script:ZControls.ModeAdvanced.Add_Checked({ Set-ZMode 'advanced' })
 
-    # Search filters the Optimisations page (apps join in Phase 3); typing elsewhere jumps there.
-    $script:ZControls.SearchBox.Add_TextChanged({
-            if ($script:ZCurrentPage -eq 'tweaks') { Update-ZTweakList }
-            else { ($script:ZControls.NavPanel.Children | Where-Object Tag -EQ 'tweaks').IsChecked = $true }
-        })
-
-    $script:ZControls.ApplyButton.Add_Click({ Invoke-ZTweakAction 'apply' })
-    $script:ZControls.RevertButton.Add_Click({ Invoke-ZTweakAction 'undo' })
+    $script:ZControls.SearchBox.Add_TextChanged({ Invoke-ZSearch })
+    $script:ZControls.ApplyButton.Add_Click({ Invoke-ZAction 'apply' })
+    $script:ZControls.RevertButton.Add_Click({ Invoke-ZAction 'undo' })
     $script:ZControls.ClearButton.Add_Click({
             $script:ZSelection.Clear()
             Update-ZSelectionCount
-            Update-ZTweakList
+            Show-ZPage $script:ZCurrentPage
         })
     Show-ZPage $script:ZCurrentPage
     $w

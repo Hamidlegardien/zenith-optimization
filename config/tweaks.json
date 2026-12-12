@@ -349,5 +349,130 @@
       { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338387Enabled", "type": "DWord", "value": 0, "originalValue": 1 }
     ],
     "requiresReboot": false, "requiresExplorerRestart": false
+  },
+
+  {
+    "id": "ZT_DisableCopilot", "category": "debloat", "level": "basic", "risk": "low", "recommended": true,
+    "os": ["11"], "minBuild": 22621,
+    "title": "tweak.copilot.title", "description": "tweak.copilot.desc",
+    "registry": [
+      { "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot", "name": "TurnOffWindowsCopilot", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot", "name": "TurnOffWindowsCopilot", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" },
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ShowCopilotButton", "type": "DWord", "value": 0, "originalValue": 1 }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": true
+  },
+  {
+    "id": "ZT_DisableRecall", "category": "debloat", "level": "advanced", "risk": "low",
+    "os": ["11"], "minBuild": 26100,
+    "title": "tweak.recall.title", "description": "tweak.recall.desc",
+    "registry": [
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "name": "AllowRecallEnablement", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "name": "DisableAIDataAnalysis", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" },
+      { "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI", "name": "DisableAIDataAnalysis", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": true, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableChatIcon", "category": "debloat", "level": "basic", "risk": "low",
+    "os": ["11"], "minBuild": 22621,
+    "title": "tweak.chat.title", "description": "tweak.chat.desc",
+    "registry": [
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Chat", "name": "ChatIcon", "type": "DWord", "value": 3, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": true
+  },
+  {
+    "id": "ZT_DisableStartSuggestions", "category": "debloat", "level": "basic", "risk": "low", "recommended": true,
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.startAds.title", "description": "tweak.startAds.desc",
+    "registry": [
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SystemPaneSuggestionsEnabled", "type": "DWord", "value": 0, "originalValue": 1 },
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338388Enabled", "type": "DWord", "value": 0, "originalValue": 1 },
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SilentInstalledAppsEnabled", "type": "DWord", "value": 0, "originalValue": 1 },
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "PreInstalledAppsEnabled", "type": "DWord", "value": 0, "originalValue": 1 },
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "OemPreInstalledAppsEnabled", "type": "DWord", "value": 0, "originalValue": 1 },
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "Start_IrisRecommendations", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent", "name": "DisableWindowsConsumerFeatures", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": true
+  },
+  {
+    "id": "ZT_DisableBingSearch", "category": "debloat", "level": "basic", "risk": "low", "recommended": true,
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.bing.title", "description": "tweak.bing.desc",
+    "registry": [
+      { "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer", "name": "DisableSearchBoxSuggestions", "type": "DWord", "value": 1, "originalValue": "<RemoveEntry>" },
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "name": "BingSearchEnabled", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": true
+  },
+  {
+    "id": "ZT_DisableExplorerAds", "category": "debloat", "level": "basic", "risk": "low", "recommended": true,
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.explorerAds.title", "description": "tweak.explorerAds.desc",
+    "registry": [
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ShowSyncProviderNotifications", "type": "DWord", "value": 0, "originalValue": 1 }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": true
+  },
+  {
+    "id": "ZT_DisableTips", "category": "debloat", "level": "basic", "risk": "low", "recommended": true,
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.tips.title", "description": "tweak.tips.desc",
+    "registry": [
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338389Enabled", "type": "DWord", "value": 0, "originalValue": 1 },
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338393Enabled", "type": "DWord", "value": 0, "originalValue": 1 },
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-353694Enabled", "type": "DWord", "value": 0, "originalValue": 1 },
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-353696Enabled", "type": "DWord", "value": 0, "originalValue": 1 }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableFinishSetup", "category": "debloat", "level": "basic", "risk": "low", "recommended": true,
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.finishSetup.title", "description": "tweak.finishSetup.desc",
+    "registry": [
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement", "name": "ScoobeSystemSettingEnabled", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_EdgeDebloat", "category": "debloat", "level": "basic", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.edgeDebloat.title", "description": "tweak.edgeDebloat.desc", "warning": "tweak.edgeDebloat.warn",
+    "registry": [
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "StartupBoostEnabled", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "BackgroundModeEnabled", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "HubsSidebarEnabled", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "EdgeShoppingAssistantEnabled", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "ShowRecommendationsEnabled", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" },
+      { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "PersonalizationReportingEnabled", "type": "DWord", "value": 0, "originalValue": "<RemoveEntry>" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_DisableOneDriveStartup", "category": "debloat", "level": "basic", "risk": "low",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.oneDriveStartup.title", "description": "tweak.oneDriveStartup.desc",
+    "registry": [
+      { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run", "name": "OneDrive", "type": "ExpandString", "value": "<RemoveEntry>",
+        "originalValue": "\"%LOCALAPPDATA%\\Microsoft\\OneDrive\\OneDrive.exe\" /background" }
+    ],
+    "requiresReboot": false, "requiresExplorerRestart": false
+  },
+  {
+    "id": "ZT_UninstallOneDrive", "category": "debloat", "level": "advanced", "risk": "medium",
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.oneDriveRemove.title", "description": "tweak.oneDriveRemove.desc", "warning": "tweak.oneDriveRemove.warn",
+    "invokeScript": ["Uninstall-ZOneDrive"], "undoScript": ["Install-ZOneDrive"], "detect": "Test-ZOneDriveRemoved",
+    "requiresReboot": false, "requiresExplorerRestart": true
+  },
+  {
+    "id": "ZT_RemoveEdge", "category": "debloat", "level": "expert", "risk": "high", "irreversible": true,
+    "os": ["10", "11"], "minBuild": 19045,
+    "title": "tweak.edgeRemove.title", "description": "tweak.edgeRemove.desc", "warning": "tweak.edgeRemove.warn",
+    "invokeScript": ["Remove-ZEdge"], "undoScript": ["Install-ZEdge"], "detect": "Test-ZEdgeRemoved",
+    "requiresReboot": true, "requiresExplorerRestart": false
   }
 ]

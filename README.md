@@ -4,7 +4,7 @@
 
 Utilitaire d'optimisation pour **Windows 10 22H2** et **Windows 11 23H2 / 24H2 / 25H2** : installation d'applications, debloat, confidentialité, performance, réseau, Office officiel… avec un vrai système d'annulation.
 
-> ⚠️ **Projet en cours — Phase 2.** Disponibles : confidentialité et personnalisation (34 réglages réversibles). Applications, debloat, performance, réseau et Office arrivent dans les phases suivantes.
+> ⚠️ **Projet en cours — Phase 3.** Disponibles : installateur d'applications (winget), debloat, confidentialité et personnalisation. Performance, réseau, mises à jour et Office arrivent dans les phases suivantes.
 
 ## Lancement en une ligne
 
@@ -64,9 +64,11 @@ Windows Sandbox reprend la version de l'hôte : pour Windows 11, utilise une VM 
 ```
 functions/core   Logger, Backup, Registry, RestorePoint, OSDetect, Elevation, I18n, Settings, Resources, Job (runspace)
 functions/tweaks Moteur de tweaks (état, appliquer, annuler, aperçu)
+functions/apps   winget, Chocolatey (secours), file d'installation
+functions/debloat Apps préinstallées (liste protégée), OneDrive, Edge
 functions/ui     Fenêtre WPF, navigation, pages, dialogues
 xaml/            MainWindow, thèmes clair/sombre, pages, dialogues
-config/          tweaks.json (réglages déclaratifs), lang/ (fr, en, ar)
+config/          tweaks.json, applications.json, appx.json, lang/ (fr, en, ar)
 tools/           Check-Translations, Serve
 tests/           Tests Pester
 ```

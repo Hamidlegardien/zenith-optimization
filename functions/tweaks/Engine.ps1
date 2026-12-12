@@ -3,6 +3,9 @@
 #   "requires": "nvidia"     -> hardware condition (Test-ZRequirement)
 #   "warning": "<i18n key>"  -> shown on the card and in the confirmation
 #   "originalValue": {"10": 2, "11": 3}  -> per-OS Windows default, used by Undo
+#   "value": "<RemoveEntry>" -> applying deletes the value (e.g. a Run entry)
+#   "detect": "Test-ZXxx"    -> state of script-based tweaks
+#   "irreversible": true     -> Undo is best effort (reinstall); shown in red and confirmed separately
 
 $script:ZTweaks = $null
 $script:ZRequirementCache = @{}
@@ -55,8 +58,11 @@ function Get-ZTweakState {
     $checks = [System.Collections.Generic.List[bool]]::new()
     foreach ($r in Get-ZTweakItem $Tweak 'registry') {
         $cur = Get-ZRegValue $r.path $r.name
-        $checks.Add($cur.Exists -and (Test-ZRegDataEqual $r.type $cur.Value $r.value))
+        if (Test-ZRemoveMarker $r.value) { $checks.Add(-not $cur.Exists) }
+        else { $checks.Add($cur.Exists -and (Test-ZRegDataEqual $r.type $cur.Value $r.value)) }
     }
+    # "detect": name of a Zenith function returning $true when the tweak is applied (script-based tweaks).
+    if ($Tweak.detect) { $checks.Add([bool](& $Tweak.detect)) }
     foreach ($s in Get-ZTweakItem $Tweak 'services') {
         $svc = Get-Service -Name $s.name -ErrorAction SilentlyContinue
         if ($svc) { $checks.Add($svc.StartType.ToString() -eq $s.startupType) }
@@ -156,14 +162,15 @@ function Invoke-ZTweakBatch {
         }
         catch {
             Write-ZLog "Tweak $($t.id) failed ($Mode): $_" -Level ERROR
-            $failed.Add([pscustomobject]@{ Tweak = $t; Error = "$_" })
+            $failed.Add([pscustomobject]@{ Id = $t.id; Title = Get-ZString $t.title; Error = "$_" })
         }
     }
     $Sync.Percent = 100
+    # Same result shape as Invoke-ZApplyBatch: Ok = ids, Failed = { Id, Title, Error }.
     [pscustomobject]@{
         RestorePointFailed = $false
         RestorePointDone   = $script:ZRestorePointDone
-        Ok                 = $ok.ToArray()
+        Ok                 = @($ok.id)
         Failed             = $failed.ToArray()
         Reboot             = @($ok | Where-Object requiresReboot).Count
         Explorer           = @($ok | Where-Object requiresExplorerRestart).Count

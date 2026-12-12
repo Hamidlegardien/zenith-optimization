@@ -12,7 +12,7 @@ function New-ZJobPowerShell {
         $iss.Commands.Add([Management.Automation.Runspaces.SessionStateFunctionEntry]::new($f.Name, $f.Definition))
     }
     foreach ($n in 'ZRoot', 'ZEmbedded', 'ZStrings', 'ZStringsEn', 'ZLang', 'ZLogFile', 'ZLogLines', 'ZSession',
-        'ZOSInfo', 'ZRestorePointDone', 'ZTweaks', 'ZRequirementCache') {
+        'ZOSInfo', 'ZRestorePointDone', 'ZTweaks', 'ZRequirementCache', 'ZApps', 'ZAppx') {
         $v = Get-Variable -Name $n -Scope Script -ValueOnly -ErrorAction SilentlyContinue
         $iss.Variables.Add([Management.Automation.Runspaces.SessionStateVariableEntry]::new($n, $v, ''))
     }
@@ -20,20 +20,23 @@ function New-ZJobPowerShell {
 }
 
 function Start-ZJob {
-    # $OnComplete receives ($Result, $Errors, $Context) on the UI thread. Returns $false if a job is already running.
+    # $OnComplete receives ($Result, $Errors, $Context) on the UI thread; $OnTick receives $Sync every 200 ms.
+    # Returns $false if a job is already running.
     param(
         [Parameter(Mandatory)][string]$Command,
         [hashtable]$Parameters = @{},
         [hashtable]$Context = @{},
-        [Parameter(Mandatory)][scriptblock]$OnComplete
+        [Parameter(Mandatory)][scriptblock]$OnComplete,
+        [scriptblock]$OnTick
     )
     if ($script:ZJob) { return $false }
-    $sync = [hashtable]::Synchronized(@{ Percent = 0; Status = '' })
+    $sync = [hashtable]::Synchronized(@{ Percent = 0; Status = ''; Items = [hashtable]::Synchronized(@{}) })
     $ps = New-ZJobPowerShell
     [void]$ps.AddCommand($Command).AddParameters($Parameters).AddParameter('Sync', $sync)
     $timer = [Windows.Threading.DispatcherTimer]::new()
     $timer.Interval = [TimeSpan]::FromMilliseconds(200)
-    $script:ZJob = @{ PS = $ps; Handle = $ps.BeginInvoke(); Sync = $sync; Context = $Context; OnComplete = $OnComplete; Timer = $timer }
+    $script:ZJob = @{ PS = $ps; Handle = $ps.BeginInvoke(); Sync = $sync; Context = $Context; OnComplete = $OnComplete
+        OnTick = $OnTick; Timer = $timer }
     $timer.Add_Tick({ Update-ZJob })
     $timer.Start()
     $true
@@ -44,6 +47,9 @@ function Update-ZJob {
     if (-not $j) { return }
     $script:ZControls.Progress.Value = $j.Sync.Percent
     $script:ZControls.StatusText.Text = $j.Sync.Status
+    if ($j.OnTick) {
+        try { & $j.OnTick $j.Sync } catch { Write-ZLog "Job tick handler failed: $_" -Level WARN }
+    }
     if (-not $j.Handle.IsCompleted) { return }
 
     $j.Timer.Stop()

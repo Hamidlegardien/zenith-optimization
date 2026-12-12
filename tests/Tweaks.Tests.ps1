@@ -37,13 +37,19 @@ Describe 'tweaks.json' {
         $tweaks.id | Where-Object { $_ -notmatch '^ZT_\w+$' } | Should -BeNullOrEmpty
     }
     It '<_.id> is well formed' -ForEach $tweakDefs {
-        $_.category | Should -BeIn 'privacy', 'personalization'
+        $_.category | Should -BeIn 'privacy', 'personalization', 'debloat'
         $_.level | Should -BeIn 'basic', 'advanced', 'expert'
         $_.risk | Should -BeIn 'low', 'medium', 'high'
         @($_.os | Where-Object { $_ -notin '10', '11' }) | Should -BeNullOrEmpty
         foreach ($k in @($_.title, $_.description, $_.warning) | Where-Object { $_ }) { $en.ContainsKey($k) | Should -BeTrue -Because $k }
         if ($_.recommended) { "$($_.level)/$($_.risk)" | Should -Be 'basic/low' }
-        @(@($_.registry) + @($_.services) + @($_.scheduledTasks) | Where-Object { $_ }).Count | Should -BeGreaterThan 0
+        @(@($_.registry) + @($_.services) + @($_.scheduledTasks) + @($_.invokeScript) | Where-Object { $_ }).Count | Should -BeGreaterThan 0
+        # Script tweaks must be undoable, detectable, and only call Zenith functions.
+        foreach ($cmd in @($_.invokeScript) + @($_.undoScript) + @($_.detect) | Where-Object { $_ }) {
+            $cmd | Should -Match '^[A-Za-z]+-Z\w+$'
+            Get-Command $cmd -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty -Because $cmd
+        }
+        if ($_.invokeScript) { $_.undoScript | Should -Not -BeNullOrEmpty; $_.detect | Should -Not -BeNullOrEmpty }
         foreach ($r in @($_.registry | Where-Object { $_ })) {
             $r.path | Should -Match '^(HKLM|HKCU|HKU):\\'
             $r.type | Should -BeIn 'DWord', 'QWord', 'String', 'ExpandString', 'MultiString', 'Binary'
@@ -124,8 +130,9 @@ Describe 'Batch' {
         $script:r = Invoke-ZTweakBatch -Ids 'ZT_Good', 'ZT_Bad' -SkipRestorePoint -Sync $sync
     }
     It 'applies what it can and reports failures' {
-        @($r.Ok).id | Should -Be 'ZT_Good'
-        @($r.Failed).Tweak.id | Should -Be 'ZT_Bad'
+        @($r.Ok) | Should -Be 'ZT_Good'
+        @($r.Failed).Id | Should -Be 'ZT_Bad'
+        @($r.Failed).Title | Should -Be 'Turn off telemetry'
     }
     It 'groups restarts' { $r.Reboot | Should -Be 1; $r.Explorer | Should -Be 1 }
     It 'reports progress' { $sync.Percent | Should -Be 100 }
@@ -153,11 +160,11 @@ Describe 'Optimisations page' {
     }
     It 'shows only basic, low-risk, compatible tweaks in Basic mode' {
         Set-ZMode 'basic'
-        Get-CardCount | Should -Be @(Get-ZTweak | Where-Object { $_.Compatible -and $_.level -eq 'basic' -and $_.risk -eq 'low' }).Count
+        Get-CardCount | Should -Be @(Get-ZTweak | Where-Object { $_.category -ne 'debloat' -and $_.Compatible -and $_.level -eq 'basic' -and $_.risk -eq 'low' }).Count
     }
     It 'shows everything in Advanced mode, with risk badges' {
         Set-ZMode 'advanced'
-        Get-CardCount | Should -Be @(Get-ZTweak).Count
+        Get-CardCount | Should -Be @(Get-ZTweak | Where-Object category -NE 'debloat').Count
         $script:ZControls.PageHost.Content.FindName('PreviewButton').Visibility | Should -Be 'Visible'
     }
     It 'filters with the search box' {

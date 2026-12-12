@@ -1,0 +1,14 @@
+<!-- Applications page: app tiles are built by functions/ui/AppsPage.ps1. -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextBlock Tag="apps.intro" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,12"/>
+  <WrapPanel Margin="0,0,0,8">
+    <Button x:Name="UpgradeButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="apps.upgrade"/></Button>
+    <Button x:Name="UninstallButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="apps.uninstall"/></Button>
+    <Button x:Name="UpgradeAllButton" Style="{DynamicResource Btn}" Margin="0,0,24,8"><TextBlock Tag="apps.upgradeAll"/></Button>
+    <Button x:Name="ExportButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="apps.export"/></Button>
+    <Button x:Name="ImportButton" Style="{DynamicResource Btn}" Margin="0,0,8,8"><TextBlock Tag="apps.import"/></Button>
+  </WrapPanel>
+  <TextBlock x:Name="ScanText" Tag="apps.scanning" Foreground="{DynamicResource TextMuted}" Visibility="Collapsed" Margin="0,0,0,8"/>
+  <StackPanel x:Name="AppList"/>
+</StackPanel>
