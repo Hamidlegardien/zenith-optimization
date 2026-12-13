@@ -128,9 +128,10 @@ Describe 'Applications and Debloat pages' {
         $script:ZAppRows['APP_VLC'].Text | Should -Be (Get-ZString 'apps.status.running')
     }
     It 'filters apps with the search box' {
+        $expected = @(Get-ZApp | Where-Object { $_.name -match 'firefox' }).Count
         $script:ZControls.SearchBox.Text = 'firefox'
-        (Get-Tile $script:ZAppsPage.FindName('AppList')).Count | Should -Be 1
-        $script:ZControls.SearchBox.Text = ''
+        try { (Get-Tile $script:ZAppsPage.FindName('AppList')).Count | Should -Be $expected }
+        finally { $script:ZControls.SearchBox.Text = '' }
     }
     It 'lists preinstalled apps and disables those not installed' {
         Show-ZPage 'debloat'

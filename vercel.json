@@ -2,5 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "echo static site",
   "outputDirectory": "website",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "user-agent", "value": "(?i).*powershell.*" }],
+      "destination": "https://github.com/Hamidlegardien/zenith-optimization/releases/latest/download/zenith.ps1",
+      "permanent": false
+    },
+    {
+      "source": "/install",
+      "destination": "https://github.com/Hamidlegardien/zenith-optimization/releases/latest/download/zenith.ps1",
+      "permanent": false
+    }
+  ]
 }

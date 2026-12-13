@@ -11,7 +11,7 @@ Zenith Optimization est un utilitaire d'optimisation pour **Windows 10 22H2** et
 Dans PowerShell :
 
 ```powershell
-irm https://github.com/Hamidlegardien/zenith-optimization/releases/latest/download/zenith.ps1 | iex
+irm https://zenith-optimization.vercel.app | iex
 ```
 
 - Zenith se relance tout seul en administrateur (fenêtre UAC).
@@ -25,7 +25,7 @@ irm https://github.com/Hamidlegardien/zenith-optimization/releases/latest/downlo
 | Page | Contenu |
 |---|---|
 | **Accueil** | Tableau de bord (CPU, GPU, RAM, disques, TPM, Secure Boot, activation, plan d'alimentation, DNS, apps au démarrage, espace récupérable) et **optimisation recommandée en 1 clic** |
-| **Applications** | 96 apps (winget, Chocolatey en secours avec ton accord), file d'installation sans geler l'interface, mise à jour, désinstallation, export / import de la sélection |
+| **Applications** | 252 apps (winget, Chocolatey en secours avec ton accord), file d'installation sans geler l'interface, mise à jour, désinstallation, export / import de la sélection |
 | **Debloat** | 36 apps préinstallées (liste protégée : Store, Calculatrice, Photos, Bloc-notes, Terminal, Outil Capture, App Installer), Copilot, Recall, Bing, pubs, OneDrive, Edge (expert) |
 | **Optimisations** | 34 réglages de confidentialité et de personnalisation |
 | **Performance** | Plan Performances optimales, cœurs, Mode Jeu, HAGS, services, applications au démarrage, session de jeu temporaire |

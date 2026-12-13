@@ -1,5 +1,11 @@
 # Changelog
 
+## [Non publié]
+
+### Ajouté
+- 160 applications de WinUtil (252 au total).
+- Commande d'installation courte : `irm https://zenith-optimization.vercel.app | iex`.
+
 ## [1.2.0] — Icônes et pilotes
 
 ### Ajouté
