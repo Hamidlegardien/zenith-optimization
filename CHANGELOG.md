@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.0] — Phase 6 : profils, ligne de commande, journal, finitions
+
+### Ajouté
+- Module 12 — Profils : 6 profils intégrés (Recommandé, Gamer, Bureau, Portable, Minimal, Famille), création depuis la sélection, export / import JSON validé (seuls les identifiants connus sont gardés), chargement dans la sélection pour revue.
+- Ligne de commande : `zenith.ps1 -Config <fichier|id> -Run -NoUI [-Force] [-Reboot]`, arguments transmis lors de la relance en administrateur, codes de sortie 0 / 1 / 2.
+- Module 13 — Journal : journal en direct, liste des sessions avec annulation de n'importe laquelle, points de restauration (liste, création, ouverture de la restauration du système).
+- Tableau de bord complet sur l'Accueil, raccourcis, page Paramètres (thème, vérification des mises à jour sur GitHub, dossier de données).
+- Notification Windows à la fin d'une tâche longue quand Zenith n'est pas au premier plan.
+- `logo.ico` (16 à 256 px, variante simplifiée sous 32 px) et `logo.png`, captures d'écran générées, workflow de release avec `ZenithOptimization.exe` (ps2exe) et empreintes SHA-256.
+
+### Corrigé
+- Le sélecteur Basique / Avancé suit les changements de mode faits par le code.
+
+### Non fait (idées bonus du plan)
+- Score d'optimisation, benchmark avant/après, nettoyage planifié, réapplication après une mise à jour majeure, assistant « nouveau PC », santé SMART, gestionnaire du fichier hosts, test ARM64.
+
 ## [Non publié] — Phase 5 : Office, fonctionnalités, outils, licence
 
 ### Ajouté

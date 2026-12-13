@@ -46,7 +46,7 @@ function Get-ZPreset {
 
 function Get-ZPresetTitle { param([Parameter(Mandatory)]$Preset) if ($Preset.BuiltIn) { Get-ZString $Preset.Name } else { $Preset.Name } }
 function Get-ZPresetDescription { param([Parameter(Mandatory)]$Preset) if ($Preset.BuiltIn) { Get-ZString $Preset.Description } else { $Preset.Description } }
-function Get-ZPresetIds { param([Parameter(Mandatory)]$Preset) @(@($Preset.Tweaks) + @($Preset.Appx) + @($Preset.Apps)) }
+function Get-ZPresetId { param([Parameter(Mandatory)]$Preset) @(@($Preset.Tweaks) + @($Preset.Appx) + @($Preset.Apps)) }
 
 function ConvertTo-ZPresetJson {
     # Exported presets carry plain-text names so they can be shared with any language.
@@ -111,7 +111,7 @@ function Invoke-ZPresetHeadless {
     # zenith.ps1 -Config <file|id> -Run [-NoUI] [-Force] [-Reboot]. Returns the process exit code:
     # 0 = all applied, 1 = some items failed, 2 = stopped (no restore point and no -Force).
     param([Parameter(Mandatory)]$Preset, [switch]$Force, [switch]$Reboot)
-    $ids = Get-ZPresetIds $Preset
+    $ids = Get-ZPresetId $Preset
     Write-Host ((Get-ZString 'cli.applying') -f (Get-ZPresetTitle $Preset), $ids.Count)
     Start-ZSession | Out-Null
     $sync = @{}

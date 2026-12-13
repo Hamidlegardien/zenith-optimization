@@ -10,5 +10,6 @@ function Test-ZUpdate {
         if ((& $parse $latest) -gt (& $parse $Current)) { return [pscustomobject]@{ Version = $latest; Url = [string]$r.html_url } }
     }
     catch { Write-ZLog "Update check skipped: $($_.Exception.Message)" -Level WARN }
+    $Sync.Percent = 100
     $null
 }

@@ -4,7 +4,7 @@ $root = Split-Path -Parent $PSScriptRoot
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 $win = [Windows.Markup.XamlReader]::Parse([IO.File]::ReadAllText((Join-Path $root 'xaml/MainWindow.xaml'), [Text.Encoding]::UTF8))
 
-function ConvertTo-PngBytes([Windows.Media.ImageSource]$Image, [int]$Size) {
+function ConvertTo-PngByte([Windows.Media.ImageSource]$Image, [int]$Size) {
     $dv = [Windows.Media.DrawingVisual]::new()
     $dc = $dv.RenderOpen()
     $dc.DrawImage($Image, [Windows.Rect]::new(0, 0, $Size, $Size))
@@ -18,11 +18,11 @@ function ConvertTo-PngBytes([Windows.Media.ImageSource]$Image, [int]$Size) {
     , $ms.ToArray()
 }
 
-[IO.File]::WriteAllBytes((Join-Path $root 'assets/logo.png'), (ConvertTo-PngBytes $win.Resources['Logo'] 512))
+[IO.File]::WriteAllBytes((Join-Path $root 'assets/logo.png'), (ConvertTo-PngByte $win.Resources['Logo'] 512))
 
 # ICO = 6-byte header + 16-byte directory entry per image + PNG data (supported since Windows Vista).
 $sizes = 16, 24, 32, 48, 64, 128, 256
-$images = foreach ($s in $sizes) { , (ConvertTo-PngBytes $win.Resources[$(if ($s -lt 32) { 'LogoSmall' } else { 'Logo' })] $s) }
+$images = foreach ($s in $sizes) { , (ConvertTo-PngByte $win.Resources[$(if ($s -lt 32) { 'LogoSmall' } else { 'Logo' })] $s) }
 $ms = [IO.MemoryStream]::new()
 $w = [IO.BinaryWriter]::new($ms)
 $w.Write([uint16]0); $w.Write([uint16]1); $w.Write([uint16]$sizes.Count)

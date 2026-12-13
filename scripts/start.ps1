@@ -1,4 +1,6 @@
 # Dev launcher: runs Zenith straight from the sources, no compile step. Same CLI as zenith.ps1.
+# The parameters are read by scripts/main.ps1, dot-sourced below.
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', '')]
 param([string]$Config, [switch]$Run, [switch]$NoUI, [switch]$Force, [switch]$Reboot)
 $script:ZRoot = Split-Path -Parent $PSScriptRoot
 $script:ZEntryPath = $PSCommandPath

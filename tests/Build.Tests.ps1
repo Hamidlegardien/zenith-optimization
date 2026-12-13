@@ -59,6 +59,8 @@ Describe 'Main window' {
     }
     It 'fills the home page' {
         Show-ZPage 'home'
-        $script:ZControls.PageHost.Content.FindName('HomeBuild').Text | Should -Match '^\d+\.\d+$'
+        $page = $script:ZControls.PageHost.Content
+        $page.FindName('DashGrid').Children.Count | Should -BeGreaterThan 20
+        $page.FindName('DashLoading').Visibility | Should -Be 'Collapsed'
     }
 }

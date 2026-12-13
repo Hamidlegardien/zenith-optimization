@@ -49,7 +49,7 @@ function New-ZPresetCard {
 function Add-ZPresetToSelection {
     # Review before applying: everything except the DNS goes into the shared selection.
     param([Parameter(Mandatory)]$Preset)
-    foreach ($id in Get-ZPresetIds $Preset) { [void]$script:ZSelection.Add($id) }
+    foreach ($id in Get-ZPresetId $Preset) { [void]$script:ZSelection.Add($id) }
     Update-ZSelectionCount
     $msg = (Get-ZString 'profiles.loaded') -f (Get-ZPresetTitle $Preset)
     if ($Preset.Dns) { $msg += "`n" + (Get-ZString 'profiles.loadedDns') }
@@ -66,7 +66,7 @@ function Invoke-ZPresetUi {
     }
     if (-not $script:ZSession) { Start-ZSession | Out-Null }
     Set-ZBusy $true
-    [void](Start-ZJob -Command 'Invoke-ZPresetBatch' -Parameters @{ Ids = [string[]](Get-ZPresetIds $Preset); Dns = [string]$Preset.Dns; SkipRestorePoint = [bool]$SkipRestorePoint } `
+    [void](Start-ZJob -Command 'Invoke-ZPresetBatch' -Parameters @{ Ids = [string[]](Get-ZPresetId $Preset); Dns = [string]$Preset.Dns; SkipRestorePoint = [bool]$SkipRestorePoint } `
             -Context @{ Preset = $Preset } -OnTick { Update-ZAppStatus $args[0] } -OnComplete {
             $r = $args[0]; $ctx = $args[2]
             Set-ZBusy $false
