@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0] — Interface
+
+### Ajouté
+- L'icône Zenith s'affiche dans la barre des tâches (au lieu de celle de PowerShell) ; la console est masquée pendant l'utilisation.
+- Contrôles aux couleurs de Zenith : cases à cocher, boutons radio, champs, liste déroulante sombre, barres de défilement fines, infobulles, survol des cartes.
+- Site de présentation : https://zenith-optimization.vercel.app
+
 ## [1.0.0] — Phase 6 : profils, ligne de commande, journal, finitions
 
 ### Ajouté
