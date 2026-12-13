@@ -615,5 +615,18 @@
   "console.noWinget": "لم يتم العثور على winget. ثبّت \"App Installer\" من Microsoft Store لاستخدام مثبّت التطبيقات.",
   "console.uiError": "توقف Zenith بسبب خطأ: {0}",
   "console.logFile": "ملف السجل: {0}",
-  "console.pressEnter": "اضغط Enter للإغلاق"
+  "console.pressEnter": "اضغط Enter للإغلاق",
+  "apps.icons": "جارٍ تنزيل أيقونات التطبيقات...",
+  "drivers.intro": "يقرأ Zenith مكونات جهازك (المعالج وبطاقة الرسومات واللوحة الأم)، ثم يطلب من Windows Update أحدث برامج التشغيل المصممة لهذا العتاد تحديدًا. وهي برامج تشغيل موقّعة ينشرها المصنعون عبر Microsoft.",
+  "drivers.scan": "الكشف والبحث عن التحديثات",
+  "drivers.install": "تثبيت برامج التشغيل المحددة",
+  "drivers.searching": "جارٍ البحث عن تحديثات برامج التشغيل (قد يستغرق ذلك دقيقة)...",
+  "drivers.upToDate": "لا يوجد في Windows Update برنامج تشغيل أحدث لهذا الجهاز.",
+  "drivers.none": "لم تعد هذه التحديثات متاحة. أعد البحث.",
+  "drivers.confirm": "هل تريد تثبيت {0} من برامج التشغيل؟ سيتم إنشاء نقطة استعادة أولًا. قد تومض الشاشة أثناء تثبيت برنامج تشغيل الرسومات.",
+  "drivers.downloading": "جارٍ تنزيل {0} من برامج التشغيل...",
+  "drivers.installing": "جارٍ تثبيت برامج التشغيل...",
+  "drivers.done": "تم تثبيت برامج التشغيل.",
+  "drivers.failed": "تعذر على Windows Update تثبيت كل برامج التشغيل (الرمز {0}).",
+  "drivers.reboot": "أعد تشغيل الجهاز لإكمال العملية."
 }

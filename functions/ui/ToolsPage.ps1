@@ -22,6 +22,62 @@ function New-ZActionButton {
     $b
 }
 
+$script:ZDriverReport = $null
+
+function Update-ZDriverPanel {
+    # Fills the driver box from $script:ZDriverReport (null = not scanned yet).
+    $page = $script:ZTweaksPage
+    $r = $script:ZDriverReport
+    $list = $page.FindName('DriverUpdateList')
+    $list.Children.Clear()
+    $page.FindName('DriverInstallButton').Visibility = 'Collapsed'
+    if (-not $r) { $page.FindName('HardwareText').Text = ''; return }
+    $page.FindName('HardwareText').Text = ($r.Hardware | ForEach-Object {
+            "$($_.Kind): $($_.Name)" + $(if ($_.Driver) { "  -  $($_.Driver) ($($_.Date))" })
+        }) -join "`n"
+    if (@($r.Updates).Count -eq 0) {
+        $t = [Windows.Controls.TextBlock]::new(); $t.Text = Get-ZString 'drivers.upToDate'
+        $t.SetResourceReference([Windows.Controls.TextBlock]::ForegroundProperty, 'Good')
+        [void]$list.Children.Add($t); return
+    }
+    foreach ($u in $r.Updates) {
+        $cb = [Windows.Controls.CheckBox]::new()
+        $cb.Tag = $u.Id; $cb.IsChecked = $true; $cb.Margin = '0,0,0,4'
+        $cb.Content = "$($u.Title)  ($($u.Date), $($u.SizeMB) MB)"
+        $cb.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'Text')
+        [void]$list.Children.Add($cb)
+    }
+    $page.FindName('DriverInstallButton').Visibility = 'Visible'
+}
+
+function Invoke-ZDriverScan {
+    if ($script:ZBusy) { return }
+    Set-ZBusy $true
+    [void](Start-ZJob -Command 'Get-ZDriverReport' -OnComplete {
+            Set-ZBusy $false
+            if ($args[0]) { $script:ZDriverReport = $args[0] }
+            if ($script:ZCurrentPage -eq 'tools') { Update-ZDriverPanel }
+        })
+}
+
+function Invoke-ZDriverInstall {
+    if ($script:ZBusy) { return }
+    $ids = @($script:ZTweaksPage.FindName('DriverUpdateList').Children | Where-Object { $_ -is [Windows.Controls.CheckBox] -and $_.IsChecked } | ForEach-Object Tag)
+    if (-not $ids) { return }
+    if ((Show-ZMessage ((Get-ZString 'drivers.confirm') -f $ids.Count) -Buttons YesNo -Icon Question) -ne 'Yes') { return }
+    Set-ZBusy $true
+    [void](Start-ZJob -Command 'Install-ZDriverUpdate' -Parameters @{ Ids = $ids } -OnComplete {
+            Set-ZBusy $false
+            $r = $args[0]
+            if (-not $r) { return }   # the job already reported the error
+            $msg = if ($r.Ok) { Get-ZString 'drivers.done' } else { (Get-ZString 'drivers.failed') -f $r.Code }
+            if ($r.Reboot) { $msg += "`n" + (Get-ZString 'drivers.reboot') }
+            [void](Show-ZMessage $msg -Icon $(if ($r.Ok) { 'Information' } else { 'Warning' }))
+            $script:ZDriverReport = $null
+            Invoke-ZDriverScan
+        })
+}
+
 function Initialize-ZtoolsPage {
     # Called by Show-ZPage 'tools'.
     param([Parameter(Mandatory)]$Page)
@@ -47,6 +103,10 @@ function Initialize-ZtoolsPage {
     foreach ($a in 'sfc', 'dism', 'chkdsk', 'iconcache', 'store', 'explorer') {
         [void]$repair.Children.Add((New-ZActionButton (Get-ZString "tools.repairBtn.$a") $a { param($s) Invoke-ZRepairAction $s.Tag }))
     }
+
+    $Page.FindName('DriverScanButton').Add_Click({ Invoke-ZDriverScan })
+    $Page.FindName('DriverInstallButton').Add_Click({ Invoke-ZDriverInstall })
+    Update-ZDriverPanel
 
     $drivers = $Page.FindName('DriverList')
     foreach ($v in Get-ZGpuVendor) {

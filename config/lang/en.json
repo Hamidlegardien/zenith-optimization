@@ -615,5 +615,18 @@
   "console.noWinget": "winget was not found. Install \"App Installer\" from the Microsoft Store to use the application installer.",
   "console.uiError": "Zenith stopped because of an error: {0}",
   "console.logFile": "Log file: {0}",
-  "console.pressEnter": "Press Enter to close"
+  "console.pressEnter": "Press Enter to close",
+  "apps.icons": "Downloading application icons...",
+  "drivers.intro": "Zenith reads your components (processor, graphics card, motherboard), then asks Windows Update for newer drivers made for this exact hardware. They are signed drivers published by the manufacturers through Microsoft.",
+  "drivers.scan": "Detect and search for updates",
+  "drivers.install": "Install selected drivers",
+  "drivers.searching": "Looking for driver updates (this can take a minute)...",
+  "drivers.upToDate": "Windows Update has no newer driver for this PC.",
+  "drivers.none": "These updates are no longer offered. Search again.",
+  "drivers.confirm": "Install {0} driver(s)? A restore point is created first. The screen may flicker while a graphics driver installs.",
+  "drivers.downloading": "Downloading {0} driver(s)...",
+  "drivers.installing": "Installing drivers...",
+  "drivers.done": "Drivers installed.",
+  "drivers.failed": "Windows Update could not install every driver (code {0}).",
+  "drivers.reboot": "Restart the PC to finish."
 }

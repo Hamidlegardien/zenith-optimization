@@ -6,7 +6,7 @@ $script:ZAppCategories = 'browsers', 'utilities', 'security', 'communication', '
 
 function New-ZTile {
     # Checkbox tile used by the Applications and Debloat pages. Returns the tile; status TextBlock is its Tag.
-    param([Parameter(Mandatory)][string]$Id, [Parameter(Mandatory)][string]$Name, [string]$ToolTip)
+    param([Parameter(Mandatory)][string]$Id, [Parameter(Mandatory)][string]$Name, [string]$ToolTip, [string]$IconPath)
     $border = [Windows.Controls.Border]::new()
     $border.Width = 236
     $border.Margin = '0,0,8,8'
@@ -18,6 +18,18 @@ function New-ZTile {
     $panel = [Windows.Controls.StackPanel]::new()
     $check = [Windows.Controls.CheckBox]::new()
     $check.Content = $Name
+    if ($IconPath -and (Test-Path -LiteralPath $IconPath)) {
+        try {
+            $bmp = [Windows.Media.Imaging.BitmapImage]::new()
+            $bmp.BeginInit(); $bmp.CacheOption = 'OnLoad'; $bmp.DecodePixelWidth = 32; $bmp.UriSource = [uri]$IconPath; $bmp.EndInit()
+            $img = [Windows.Controls.Image]::new(); $img.Source = $bmp; $img.Width = 18; $img.Height = 18; $img.Margin = '0,0,8,0'
+            $label = [Windows.Controls.TextBlock]::new(); $label.Text = $Name; $label.VerticalAlignment = 'Center'
+            $row = [Windows.Controls.StackPanel]::new(); $row.Orientation = 'Horizontal'
+            [void]$row.Children.Add($img); [void]$row.Children.Add($label)
+            $check.Content = $row
+        }
+        catch { Write-Verbose "Unreadable icon $IconPath" }   # keep the plain name
+    }
     $check.Tag = $Id
     $check.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'Text')
     $check.IsChecked = $script:ZSelection.Contains($Id)
@@ -70,7 +82,7 @@ function Update-ZAppList {
         [void]$list.Children.Add((New-ZHeader (Get-ZString "apps.cat.$cat")))
         $wrap = [Windows.Controls.WrapPanel]::new()
         foreach ($a in $apps) {
-            $tile = New-ZTile $a.id $a.name
+            $tile = New-ZTile $a.id $a.name -IconPath (Get-ZAppIconPath $a)
             $script:ZAppRows[$a.id] = $tile.Tag
             Set-ZAppRowStatus $a $tile.Tag
             [void]$wrap.Children.Add($tile)
@@ -87,6 +99,15 @@ function Start-ZAppScan {
             Set-ZBusy $false
             $script:ZInstalledIds = @($args[0]) + '#scanned'   # marker: an empty PC still counts as scanned
             if ($script:ZCurrentPage -eq 'apps') { Show-ZPage 'apps' }
+            # Then the missing icons, once (the job slot is free again here).
+            if (-not $script:ZIconsFetched) {
+                $script:ZIconsFetched = $true
+                Set-ZBusy $true
+                [void](Start-ZJob -Command 'Save-ZAppIcon' -Context @{ Quiet = $true } -OnComplete {
+                        Set-ZBusy $false
+                        if ([int]$args[0] -gt 0 -and $script:ZCurrentPage -eq 'apps') { Show-ZPage 'apps' }
+                    })
+            }
         })
 }
 

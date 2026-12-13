@@ -615,5 +615,18 @@
   "console.noWinget": "winget est introuvable. Installe « Programme d'installation d'application » depuis le Microsoft Store pour utiliser l'installateur d'applications.",
   "console.uiError": "Zenith s'est arrêté à cause d'une erreur : {0}",
   "console.logFile": "Fichier journal : {0}",
-  "console.pressEnter": "Appuie sur Entrée pour fermer"
+  "console.pressEnter": "Appuie sur Entrée pour fermer",
+  "apps.icons": "Téléchargement des icônes des applications...",
+  "drivers.intro": "Zenith lit tes composants (processeur, carte graphique, carte mère), puis demande à Windows Update les pilotes plus récents faits pour ce matériel précis. Ce sont des pilotes signés, publiés par les fabricants via Microsoft.",
+  "drivers.scan": "Détecter et chercher les mises à jour",
+  "drivers.install": "Installer les pilotes cochés",
+  "drivers.searching": "Recherche des mises à jour de pilotes (cela peut prendre une minute)...",
+  "drivers.upToDate": "Windows Update n\u0027a pas de pilote plus récent pour ce PC.",
+  "drivers.none": "Ces mises à jour ne sont plus proposées. Relance la recherche.",
+  "drivers.confirm": "Installer {0} pilote(s) ? Un point de restauration est créé avant. L\u0027écran peut clignoter pendant l\u0027installation d\u0027un pilote graphique.",
+  "drivers.downloading": "Téléchargement de {0} pilote(s)...",
+  "drivers.installing": "Installation des pilotes...",
+  "drivers.done": "Pilotes installés.",
+  "drivers.failed": "Windows Update n\u0027a pas pu installer tous les pilotes (code {0}).",
+  "drivers.reboot": "Redémarre le PC pour terminer."
 }

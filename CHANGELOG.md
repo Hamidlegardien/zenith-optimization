@@ -1,5 +1,11 @@
 # Changelog
 
+## [Non publié]
+
+### Ajouté
+- Icônes des applications dans la page Applications (récupérées une fois depuis le site officiel de chaque appli, puis gardées en cache).
+- Mise à jour des pilotes intégrée (Outils) : détection du processeur, de la carte graphique et de la carte mère, puis recherche et installation des pilotes plus récents proposés par Windows Update, avec point de restauration.
+
 ## [1.1.0] — Interface
 
 ### Ajouté

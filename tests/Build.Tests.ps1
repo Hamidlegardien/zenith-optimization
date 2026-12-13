@@ -63,4 +63,16 @@ Describe 'Main window' {
         $page.FindName('DashGrid').Children.Count | Should -BeGreaterThan 20
         $page.FindName('DashLoading').Visibility | Should -Be 'Collapsed'
     }
+    It 'lists detected hardware and driver updates on the tools page' {
+        $script:ZDriverReport = [pscustomobject]@{
+            Hardware = @([pscustomobject]@{ Kind = 'GPU'; Name = 'Test GPU'; Driver = '1.0'; Date = '2026-01-01' })
+            Updates  = @([pscustomobject]@{ Id = 'u1'; Title = 'Test driver'; Class = 'Display'; Date = '2026-02-01'; SizeMB = 5 })
+        }
+        Show-ZPage 'tools'
+        $page = $script:ZControls.PageHost.Content
+        $page.FindName('HardwareText').Text | Should -Match 'GPU: Test GPU'
+        @($page.FindName('DriverUpdateList').Children)[0].Tag | Should -Be 'u1'
+        $page.FindName('DriverInstallButton').Visibility | Should -Be 'Visible'
+        $script:ZDriverReport = $null
+    }
 }

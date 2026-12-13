@@ -67,6 +67,26 @@ function Invoke-ZUpgradeAll {
     Test-ZWingetSuccess $LASTEXITCODE
 }
 
+function Get-ZAppIconPath {
+    param([Parameter(Mandatory)]$App)
+    $d = Join-Path (Get-ZDataDir) 'icons'
+    New-Item -ItemType Directory -Path $d -Force | Out-Null
+    Join-Path $d "$($App.id).ico"
+}
+
+function Save-ZAppIcon {
+    # Icons of the apps' official sites through DuckDuckGo's icon service (only the domain is sent), cached for good.
+    param([hashtable]$Sync = @{})
+    $Sync.Status = Get-ZString 'apps.icons'
+    $missing = @(Get-ZApp | Where-Object { $_.site -and -not (Test-Path -LiteralPath (Get-ZAppIconPath $_)) })
+    $ProgressPreference = 'SilentlyContinue'
+    foreach ($a in $missing) {
+        try { Invoke-WebRequest -Uri "https://icons.duckduckgo.com/ip3/$([uri]::EscapeDataString($a.site)).ico" -OutFile (Get-ZAppIconPath $a) -UseBasicParsing -TimeoutSec 8 }
+        catch { Write-Verbose "No icon for $($a.id)" }
+    }
+    $missing.Count
+}
+
 function ConvertFrom-ZAppSelection {
     # Validates an imported selection file: only known app ids survive (untrusted input).
     param([Parameter(Mandatory)][string]$Json)

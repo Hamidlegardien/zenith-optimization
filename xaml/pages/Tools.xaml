@@ -12,6 +12,17 @@
   <WrapPanel x:Name="RepairList" Margin="0,0,0,16"/>
 
   <TextBlock Tag="tools.driversTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+  <Border CornerRadius="8" Padding="16" Margin="0,0,0,10" BorderThickness="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}">
+    <StackPanel>
+      <TextBlock Tag="drivers.intro" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,8"/>
+      <TextBlock x:Name="HardwareText" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+      <StackPanel x:Name="DriverUpdateList" Margin="0,0,0,8"/>
+      <WrapPanel>
+        <Button x:Name="DriverScanButton" Style="{DynamicResource Primary}" Margin="0,0,8,0"><TextBlock Tag="drivers.scan"/></Button>
+        <Button x:Name="DriverInstallButton" Style="{DynamicResource Btn}" Visibility="Collapsed"><TextBlock Tag="drivers.install"/></Button>
+      </WrapPanel>
+    </StackPanel>
+  </Border>
   <WrapPanel x:Name="DriverList" Margin="0,0,0,16"/>
 
   <TextBlock Tag="tools.shortcutsTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
