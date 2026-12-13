@@ -1,6 +1,6 @@
 # Changelog
 
-## [Non publié]
+## [1.3.0] — Applications WinUtil et commande courte
 
 ### Ajouté
 - 160 applications de WinUtil (252 au total).
