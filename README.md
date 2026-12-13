@@ -11,7 +11,7 @@ Zenith Optimization est un utilitaire d'optimisation pour **Windows 10 22H2** et
 Dans PowerShell :
 
 ```powershell
-irm https://zenith-optimization.vercel.app | iex
+irm https://zenith.zellijdevs.tech | iex
 ```
 
 - Zenith se relance tout seul en administrateur (fenêtre UAC).

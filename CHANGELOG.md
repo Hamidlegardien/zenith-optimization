@@ -1,10 +1,11 @@
 # Changelog
 
-## [Non publié]
+## [1.4.0] — Rapidité et adresse zenith.zellijdevs.tech
 
 ### Amélioré
 - Changement de page beaucoup plus rapide : Optimisations passe de 5 s à moins d'une seconde à la première ouverture, et les pages déjà vues se rouvrent presque instantanément.
 - Les modules réseau de Windows sont chargés en arrière-plan à l'ouverture.
+- Adresse d'installation : `irm https://zenith.zellijdevs.tech | iex`.
 - Petit fondu entre les pages ; les réglages et applis cochés sont encadrés en couleur d'accent.
 
 ## [1.3.0] — Applications WinUtil et commande courte
