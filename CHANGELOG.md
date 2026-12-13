@@ -1,6 +1,6 @@
 # Changelog
 
-## [Non publié]
+## [1.2.0] — Icônes et pilotes
 
 ### Ajouté
 - Icônes des applications dans la page Applications (récupérées une fois depuis le site officiel de chaque appli, puis gardées en cache).
