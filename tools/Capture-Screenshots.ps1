@@ -24,6 +24,7 @@ foreach ($page in 'home', 'apps', 'tweaks', 'debloat', 'performance', 'network',
     $w.UpdateLayout()
     $w.Dispatcher.Invoke([Action] {}, [Windows.Threading.DispatcherPriority]::Background)
     $content = $w.Content   # client area only, without the window frame
+    $content.Background = $w.Background   # opaque, or text over transparent pixels looks faint
     $bmp = [Windows.Media.Imaging.RenderTargetBitmap]::new([int]$content.ActualWidth, [int]$content.ActualHeight, 96, 96, [Windows.Media.PixelFormats]::Pbgra32)
     $bmp.Render($content)
     $enc = [Windows.Media.Imaging.PngBitmapEncoder]::new()

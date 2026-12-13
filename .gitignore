@@ -1,3 +1,4 @@
 # Build output (published as a release asset, never committed)
 zenith.ps1
 *.exe
+.vercel

@@ -100,7 +100,7 @@ function New-ZMainWindow {
         'PageHost', 'SelCount', 'StatusText', 'Progress', 'ApplyButton', 'ClearButton', 'RevertButton') {
         $script:ZControls[$n] = $w.FindName($n)
     }
-    $w.Icon = ConvertTo-ZBitmap $w.Resources['Logo']
+    $w.Icon = ConvertTo-ZBitmap $w.Resources['Logo'] 256   # large frame: sharp in the taskbar and Alt+Tab
 
     $pref = Get-ZSetting 'theme' 'system'
     Set-ZTheme $(if ($pref -in 'Light', 'Dark') { $pref } else { Get-ZSystemTheme })
@@ -149,6 +149,24 @@ function New-ZMainWindow {
     $w
 }
 
+function Set-ZShellIdentity {
+    # Own taskbar group, so Windows shows Zenith's icon instead of PowerShell's; console hidden while the window is open.
+    param([bool]$HideConsole)
+    if (-not ('Zenith.Native' -as [type])) {
+        Add-Type -Namespace Zenith -Name Native -MemberDefinition @'
+[DllImport("shell32.dll")] public static extern int SetCurrentProcessExplicitAppUserModelID([MarshalAs(UnmanagedType.LPWStr)] string id);
+[DllImport("kernel32.dll")] public static extern IntPtr GetConsoleWindow();
+[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+'@
+    }
+    [void][Zenith.Native]::SetCurrentProcessExplicitAppUserModelID('ZenithOptimization.App')
+    $console = [Zenith.Native]::GetConsoleWindow()
+    if ($console -ne [IntPtr]::Zero) { [void][Zenith.Native]::ShowWindow($console, $(if ($HideConsole) { 0 } else { 5 })) }
+}
+
 function Show-ZMainWindow {
-    (New-ZMainWindow).ShowDialog() | Out-Null
+    $w = New-ZMainWindow
+    try { Set-ZShellIdentity -HideConsole $true } catch { Write-ZLog "Taskbar identity not set: $_" -Level WARN }
+    try { $w.ShowDialog() | Out-Null }
+    finally { try { Set-ZShellIdentity -HideConsole $false } catch { Write-Verbose 'console already visible' } }
 }

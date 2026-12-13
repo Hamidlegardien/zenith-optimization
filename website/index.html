@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zenith Optimization — Windows, à son meilleur niveau</title>
+  <meta name="description" content="Utilitaire gratuit et open source pour optimiser Windows 10 et 11 : apps, debloat, confidentialité, performance, réseau, Office officiel. Tout est réversible.">
+  <meta property="og:title" content="Zenith Optimization">
+  <meta property="og:description" content="Windows, à son meilleur niveau. Optimisation de Windows 10 et 11, entièrement réversible.">
+  <meta property="og:image" content="assets/home.png">
+  <meta name="theme-color" content="#0B1220">
+  <link rel="icon" href="assets/zenith-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><img src="assets/zenith-icon.svg" alt="" width="32" height="32"><span>Zenith<small>Optimization</small></span></a>
+      <nav>
+        <a href="#fonctions">Fonctions</a>
+        <a href="#securite">Sécurité</a>
+        <a href="#plusieurs-pc">Plusieurs PC</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-ghost" href="https://github.com/Hamidlegardien/zenith-optimization">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">Windows 10 22H2 · Windows 11 23H2 / 24H2 / 25H2</p>
+      <h1>Windows, à son meilleur niveau.</h1>
+      <p class="lead">Installe tes applications, retire ce qui ne sert à rien, protège ta vie privée et accélère ton PC, depuis une seule fenêtre claire. <strong>Chaque changement se défait en un clic.</strong></p>
+
+      <div class="install" aria-label="Commande d'installation">
+        <span class="prompt">PS&gt;</span>
+        <code id="install-cmd">irm https://github.com/Hamidlegardien/zenith-optimization/releases/latest/download/zenith.ps1 | iex</code>
+        <button class="copy" type="button" data-copy="install-cmd">Copier</button>
+      </div>
+      <p class="hint">À coller dans PowerShell. Zenith demande les droits administrateur, ne s'installe pas et ne laisse rien derrière lui.</p>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Hamidlegardien/zenith-optimization/releases/latest">Télécharger le .exe</a>
+        <a class="btn btn-ghost" href="https://github.com/Hamidlegardien/zenith-optimization">Voir le code source</a>
+      </div>
+
+      <figure class="shot">
+        <img src="assets/home.png" alt="Écran d'accueil de Zenith : tableau de bord du PC et optimisation recommandée en 1 clic" width="1164" height="720">
+      </figure>
+    </section>
+
+    <section id="fonctions" class="wrap section">
+      <h2>Tout ce qu'il faut, rien de plus</h2>
+      <p class="section-lead">Mode <b>Basique</b> pour les réglages sans risque, mode <b>Avancé</b> pour tout le reste, avec le niveau de risque et le détail technique de chaque changement.</p>
+      <div class="grid">
+        <article class="card"><h3>Applications</h3><p>96 applications prêtes à installer avec winget, en file d'attente, sans figer l'écran. Exporte ta sélection pour réinstaller un PC en deux minutes.</p></article>
+        <article class="card"><h3>Debloat</h3><p>Candy Crush, TikTok, Clipchamp, Copilot, Recall, Bing, pubs du menu Démarrer… Le Store, la Calculatrice et les outils essentiels sont protégés.</p></article>
+        <article class="card"><h3>Confidentialité</h3><p>Télémétrie, historique d'activité, identifiant publicitaire, saisie, reconnaissance vocale : coupés proprement.</p></article>
+        <article class="card"><h3>Performance</h3><p>Plan Performances optimales, cœurs débloqués, Mode Jeu, services en manuel, applications au démarrage et session de jeu temporaire.</p></article>
+        <article class="card"><h3>Réseau</h3><p>DNS rapides en un clic avec test de latence, DNS chiffré sur Windows 11, réinitialisation réseau et Wake-on-LAN guidé jusqu'au BIOS.</p></article>
+        <article class="card"><h3>Office officiel</h3><p>Microsoft 365, Project, Visio : 8 produits, 43 langues, depuis les serveurs de Microsoft uniquement. Aucune activation douteuse.</p></article>
+        <article class="card"><h3>Windows Update</h3><p>Pause jusqu'à une date, sécurité uniquement, pas de pilotes forcés, rester sur sa version, réparation en un clic.</p></article>
+        <article class="card"><h3>Outils</h3><p>Nettoyage avec l'espace récupéré, SFC, DISM, pilotes officiels, rapport système et état de la licence Windows.</p></article>
+        <article class="card"><h3>Profils</h3><p>Gamer, Bureau, Portable, Famille, Minimal, ou ton propre profil, à partager en un fichier.</p></article>
+      </div>
+
+      <div class="gallery">
+        <figure><img src="assets/tweaks.png" alt="Page Optimisations en mode Avancé" loading="lazy" width="1164" height="720"><figcaption>Optimisations : risque et détails techniques visibles</figcaption></figure>
+        <figure><img src="assets/apps.png" alt="Page Applications" loading="lazy" width="1164" height="720"><figcaption>Applications : installation en file d'attente</figcaption></figure>
+        <figure><img src="assets/network.png" alt="Page Réseau" loading="lazy" width="1164" height="720"><figcaption>Réseau : DNS en un clic et Wake-on-LAN</figcaption></figure>
+        <figure><img src="assets/office.png" alt="Page Office" loading="lazy" width="1164" height="720"><figcaption>Office : installation officielle personnalisée</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="securite" class="wrap section split">
+      <div>
+        <h2>Pensé pour qu'on puisse tout annuler</h2>
+        <p class="section-lead">Un utilitaire d'optimisation ne devrait jamais être un aller simple.</p>
+      </div>
+      <ul class="checks">
+        <li><b>Point de restauration</b> créé avant la première modification.</li>
+        <li><b>Chaque valeur d'origine sauvegardée</b> : registre, services, tâches, DNS, alimentation, carte réseau.</li>
+        <li><b>Annuler n'importe quelle session</b> depuis le Journal.</li>
+        <li><b>Aperçu</b> exact de ce qui va changer, avant d'appliquer.</li>
+        <li>Rien d'irréversible sans <b>confirmation explicite</b>.</li>
+        <li><b>Aucun contournement de licence</b> : ni KMS, ni MAS, ni HWID.</li>
+      </ul>
+    </section>
+
+    <section id="plusieurs-pc" class="wrap section">
+      <h2>Préparer plusieurs PC à la suite</h2>
+      <p class="section-lead">Crée ton profil dans l'application, exporte-le, puis applique-le sans fenêtre sur chaque machine.</p>
+      <div class="install">
+        <span class="prompt">PS&gt;</span>
+        <code id="cli-cmd">.\zenith.ps1 -Config .\mon-profil.json -Run -NoUI -Reboot</code>
+        <button class="copy" type="button" data-copy="cli-cmd">Copier</button>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap section">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Est-ce gratuit ?</summary><p>Oui, et open source sous licence MIT. Le code complet est sur GitHub.</p></details>
+      <details><summary>Est-ce que je peux revenir en arrière ?</summary><p>Oui. Tous les réglages se défont depuis le Journal, session par session. Les applications préinstallées supprimées se réinstallent depuis le Microsoft Store.</p></details>
+      <details><summary>Mon antivirus signale le script ou le .exe</summary><p>C'est fréquent avec les scripts lancés par <code>irm | iex</code> et les exécutables générés à partir de PowerShell. Compare les fichiers avec les empreintes <code>SHA256SUMS.txt</code> publiées avec chaque version.</p></details>
+      <details><summary>Zenith active-t-il Windows ou Office ?</summary><p>Non. Zenith affiche l'état de la licence et utilise uniquement ta propre clé avec les outils officiels de Microsoft.</p></details>
+      <details><summary>Dans quelles langues ?</summary><p>Français, anglais et arabe (affiché de droite à gauche). D'autres langues arriveront.</p></details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><img src="assets/zenith-icon.svg" alt="" width="20" height="20"> Zenith Optimization · Licence MIT</span>
+      <span>Inspiré de WinUtil, Win11Debloat et Sophia Script. Non affilié à Microsoft.</span>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
