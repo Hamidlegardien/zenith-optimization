@@ -18,10 +18,17 @@ function New-ZTile {
     $panel = [Windows.Controls.StackPanel]::new()
     $check = [Windows.Controls.CheckBox]::new()
     $check.Content = $Name
-    if ($IconPath -and (Test-Path -LiteralPath $IconPath)) {
+    if (-not $script:ZIconCache) { $script:ZIconCache = @{} }
+    if ($IconPath -and ($script:ZIconCache.ContainsKey($IconPath) -or (Test-Path -LiteralPath $IconPath))) {
         try {
-            $bmp = [Windows.Media.Imaging.BitmapImage]::new()
-            $bmp.BeginInit(); $bmp.CacheOption = 'OnLoad'; $bmp.DecodePixelWidth = 32; $bmp.UriSource = [uri]$IconPath; $bmp.EndInit()
+            $bmp = $script:ZIconCache[$IconPath]
+            if (-not $bmp) {
+                # Decoded once per session, then shared by every tile (frozen = usable everywhere, cheap to draw).
+                $bmp = [Windows.Media.Imaging.BitmapImage]::new()
+                $bmp.BeginInit(); $bmp.CacheOption = 'OnLoad'; $bmp.DecodePixelWidth = 32; $bmp.UriSource = [uri]$IconPath; $bmp.EndInit()
+                $bmp.Freeze()
+                $script:ZIconCache[$IconPath] = $bmp
+            }
             $img = [Windows.Controls.Image]::new(); $img.Source = $bmp; $img.Width = 18; $img.Height = 18; $img.Margin = '0,0,8,0'
             $label = [Windows.Controls.TextBlock]::new(); $label.Text = $Name; $label.VerticalAlignment = 'Center'
             $row = [Windows.Controls.StackPanel]::new(); $row.Orientation = 'Horizontal'
@@ -32,9 +39,9 @@ function New-ZTile {
     }
     $check.Tag = $Id
     $check.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'Text')
-    $check.IsChecked = $script:ZSelection.Contains($Id)
-    $check.Add_Checked({ param($s) Set-ZSelected $s.Tag $true })
-    $check.Add_Unchecked({ param($s) Set-ZSelected $s.Tag $false })
+    # Ticked tiles are framed in the accent colour (tile = check.Parent.Parent).
+    $check.Add_Checked({ param($s) Set-ZSelected $s.Tag $true; $s.Parent.Parent.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'Accent') })
+    $check.Add_Unchecked({ param($s) Set-ZSelected $s.Tag $false; $s.Parent.Parent.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'Border') })
     if ($ToolTip) { $border.ToolTip = $ToolTip }
     $status = [Windows.Controls.TextBlock]::new()
     $status.FontSize = 11
@@ -42,6 +49,7 @@ function New-ZTile {
     [void]$panel.Children.Add($check)
     [void]$panel.Children.Add($status)
     $border.Child = $panel
+    $check.IsChecked = $script:ZSelection.Contains($Id)   # after the tile exists: the Checked handler frames it
     $border.Tag = $status
     $border
 }
@@ -76,19 +84,48 @@ function Update-ZAppList {
     $list.Children.Clear()
     $script:ZAppRows = @{}
     $query = $script:ZControls.SearchBox.Text.Trim()
+    $byCat = @{}
+    foreach ($a in Get-ZApp) {
+        if ($query -and -not (Test-ZTextMatch @($a.name) $query)) { continue }
+        if (-not $byCat[$a.category]) { $byCat[$a.category] = [Collections.Generic.List[object]]::new() }
+        $byCat[$a.category].Add($a)
+    }
+    $checks = @{}
     foreach ($cat in $script:ZAppCategories) {
-        $apps = @(Get-ZApp | Where-Object { $_.category -eq $cat -and (Test-ZTextMatch @($_.name) $query) })
+        $apps = $byCat[$cat]
         if (-not $apps) { continue }
         [void]$list.Children.Add((New-ZHeader (Get-ZString "apps.cat.$cat")))
         $wrap = [Windows.Controls.WrapPanel]::new()
         foreach ($a in $apps) {
             $tile = New-ZTile $a.id $a.name -IconPath (Get-ZAppIconPath $a)
             $script:ZAppRows[$a.id] = $tile.Tag
+            $checks[$a.id] = $tile.Child.Children[0]
             Set-ZAppRowStatus $a $tile.Tag
             [void]$wrap.Children.Add($tile)
         }
         [void]$list.Children.Add($wrap)
     }
+    # Kept so that coming back to this page reuses the tiles instead of rebuilding ~250 of them.
+    $script:ZAppsCache = @{ Page = $script:ZAppsPage; Lang = $script:ZLang; Query = $query; Installed = @($script:ZInstalledIds).Count
+        Rows = $script:ZAppRows; Checks = $checks
+    }
+}
+
+function Restore-ZAppsPage {
+    # The Applications page built earlier, with ticks and statuses brought up to date; $null if it must be rebuilt.
+    $c = $script:ZAppsCache
+    if (-not $c -or $c.Lang -ne $script:ZLang -or $c.Query -ne $script:ZControls.SearchBox.Text.Trim() -or
+        $c.Installed -ne @($script:ZInstalledIds).Count) { return $null }
+    $script:ZAppsPage = $c.Page
+    $script:ZAppRows = $c.Rows
+    foreach ($a in Get-ZApp) {
+        $check = $c.Checks[$a.id]
+        if (-not $check) { continue }
+        $want = $script:ZSelection.Contains($a.id)
+        if ($check.IsChecked -ne $want) { $check.IsChecked = $want }
+        Set-ZAppRowStatus $a $c.Rows[$a.id]
+    }
+    $c.Page
 }
 
 function Start-ZAppScan {
@@ -105,6 +142,7 @@ function Start-ZAppScan {
                 Set-ZBusy $true
                 [void](Start-ZJob -Command 'Save-ZAppIcon' -Context @{ Quiet = $true } -OnComplete {
                         Set-ZBusy $false
+                        if ([int]$args[0] -gt 0) { $script:ZAppsCache = $null }   # new icons: rebuild the tiles
                         if ([int]$args[0] -gt 0 -and $script:ZCurrentPage -eq 'apps') { Show-ZPage 'apps' }
                     })
             }

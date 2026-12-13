@@ -63,6 +63,13 @@ Describe 'Main window' {
         $page.FindName('DashGrid').Children.Count | Should -BeGreaterThan 20
         $page.FindName('DashLoading').Visibility | Should -Be 'Collapsed'
     }
+    It 'frames ticked tweak cards in the accent colour' {
+        Show-ZPage 'tweaks'
+        $card = @($script:ZControls.PageHost.Content.FindName('TweakList').Children | Where-Object { $_ -is [Windows.Controls.Border] })[0]
+        $card.FindName('Check').IsChecked = $true
+        $card.BorderBrush.Color | Should -Be $script:ZControls.PageHost.FindResource('Accent').Color
+        $card.FindName('Check').IsChecked = $false
+    }
     It 'lists detected hardware and driver updates on the tools page' {
         $script:ZDriverReport = [pscustomobject]@{
             Hardware = @([pscustomobject]@{ Kind = 'GPU'; Name = 'Test GPU'; Driver = '1.0'; Date = '2026-01-01' })

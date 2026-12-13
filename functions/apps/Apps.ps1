@@ -69,9 +69,11 @@ function Invoke-ZUpgradeAll {
 
 function Get-ZAppIconPath {
     param([Parameter(Mandatory)]$App)
-    $d = Join-Path (Get-ZDataDir) 'icons'
-    New-Item -ItemType Directory -Path $d -Force | Out-Null
-    Join-Path $d "$($App.id).ico"
+    if (-not $script:ZIconDir) {
+        $script:ZIconDir = Join-Path (Get-ZDataDir) 'icons'
+        New-Item -ItemType Directory -Path $script:ZIconDir -Force | Out-Null
+    }
+    Join-Path $script:ZIconDir "$($App.id).ico"
 }
 
 function Save-ZAppIcon {

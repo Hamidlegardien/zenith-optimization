@@ -19,9 +19,12 @@ function Test-ZTextMatch {
 }
 
 function Update-ZTweakState {
-    $script:ZTweakStates = @{}
+    # Reads only the current page's tweaks; other pages read theirs when opened (keeps page switches fast).
+    # -Missing keeps the states already read; without it (after applying changes) everything is read again.
+    param([switch]$Missing)
+    if (-not $Missing -or -not $script:ZTweakStates) { $script:ZTweakStates = @{} }
     # One broken check (missing service, setting, permission) must never break a whole page.
-    foreach ($t in Get-ZTweak | Where-Object Compatible) {
+    foreach ($t in Get-ZTweak | Where-Object { $_.Compatible -and $_.category -in $script:ZCategories -and -not $script:ZTweakStates.ContainsKey($_.id) }) {
         $script:ZTweakStates[$t.id] = try { Get-ZTweakState $t }
         catch { Write-ZLog "State check failed for $($t.id): $_" -Level WARN; 'Unknown' }
     }
@@ -47,16 +50,19 @@ function New-ZHeader {
 
 function New-ZTweakCard {
     param([Parameter(Mandatory)]$Tweak)
-    $card = [Windows.Markup.XamlReader]::Parse((Get-ZResource 'xaml/pages/TweakCard.xaml'))
+    if (-not $script:ZTweakCardXaml) { $script:ZTweakCardXaml = Get-ZResource 'xaml/pages/TweakCard.xaml' }
+    $card = [Windows.Markup.XamlReader]::Parse($script:ZTweakCardXaml)
     $card.FindName('Title').Text = Get-ZString $Tweak.title
     $card.FindName('Desc').Text = Get-ZString $Tweak.description
 
     $check = $card.FindName('Check')
     $check.Tag = $Tweak.id
-    $check.IsChecked = $script:ZSelection.Contains($Tweak.id)
     $check.IsEnabled = $Tweak.Compatible
-    $check.Add_Checked({ param($s) Set-ZSelected $s.Tag $true })
-    $check.Add_Unchecked({ param($s) Set-ZSelected $s.Tag $false })
+    # Ticked = will change: the card is framed in the accent colour (unticked: back to the style, with its hover).
+    # Card (Border) > Grid > StackPanel > CheckBox: the card is three parents up.
+    $check.Add_Checked({ param($s) Set-ZSelected $s.Tag $true; $s.Parent.Parent.Parent.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'Accent') })
+    $check.Add_Unchecked({ param($s) Set-ZSelected $s.Tag $false; $s.Parent.Parent.Parent.ClearValue([Windows.Controls.Border]::BorderBrushProperty) })
+    $check.IsChecked = $script:ZSelection.Contains($Tweak.id)
 
     $note = $card.FindName('Note')
     if (-not $Tweak.Compatible) {
@@ -82,7 +88,9 @@ function New-ZTweakCard {
         $details = $card.FindName('Details')
         $details.Header = Get-ZString 'tweak.details'
         $details.Visibility = 'Visible'
-        $card.FindName('DetailsText').Text = (@(Get-ZTweakPlan $Tweak) -join "`n")
+        $details.Tag = $Tweak
+        # Built on first open only: most cards are never expanded.
+        $details.Add_Expanded({ param($s) $t = $s.Content; if (-not $t.Text) { $t.Text = (@(Get-ZTweakPlan $s.Tag) -join "`n") } })
     }
     $card
 }
@@ -113,7 +121,7 @@ function Initialize-ZTweakArea {
     param([Parameter(Mandatory)]$Page, [Parameter(Mandatory)][string[]]$Categories)
     $script:ZTweaksPage = $Page
     $script:ZCategories = $Categories
-    if (-not $script:ZTweakStates) { Update-ZTweakState }
+    Update-ZTweakState -Missing
     $preview = $Page.FindName('PreviewButton')
     if ($preview) {
         $preview.Visibility = if ($script:ZMode -eq 'advanced') { 'Visible' } else { 'Collapsed' }

@@ -123,6 +123,17 @@ Describe 'Applications and Debloat pages' {
         $tiles.Count | Should -Be @(Get-ZApp).Count
         $script:ZAppRows['APP_Brave'].Text | Should -Be (Get-ZString 'apps.status.installed')
     }
+    It 'reuses the built page when coming back, with ticks up to date' {
+        $first = $script:ZAppsPage
+        Show-ZPage 'home'
+        [void]$script:ZSelection.Add('APP_Firefox')
+        Show-ZPage 'apps'
+        $script:ZAppsPage | Should -Be $first
+        $script:ZAppsCache.Checks['APP_Firefox'].IsChecked | Should -BeTrue
+        [void]$script:ZSelection.Remove('APP_Firefox')
+        Show-ZPage 'apps'
+        $script:ZAppsCache.Checks['APP_Firefox'].IsChecked | Should -BeFalse
+    }
     It 'shows live queue status' {
         Update-ZAppStatus @{ Items = @{ APP_VLC = 'running' } }
         $script:ZAppRows['APP_VLC'].Text | Should -Be (Get-ZString 'apps.status.running')

@@ -27,6 +27,19 @@ function Get-ZScheduledTask {
     Get-ScheduledTask -TaskPath $Path.Substring(0, $i + 1) -TaskName $Path.Substring($i + 1) -ErrorAction SilentlyContinue
 }
 
+function Test-ZTaskDisabled {
+    # $true / $false, or $null if the task is missing or unreadable. Task Scheduler COM: ~1 ms vs seconds for Get-ScheduledTask.
+    param([Parameter(Mandatory)][string]$Path)
+    try {
+        $s = New-Object -ComObject Schedule.Service
+        $s.Connect()
+        $i = $Path.LastIndexOf('\')
+        $folder = if ($i -le 0) { '\' } else { $Path.Substring(0, $i) }
+        -not $s.GetFolder($folder).GetTask($Path.Substring($i + 1)).Enabled
+    }
+    catch { $null }
+}
+
 function Add-ZBackupEntry {
     # Only the first backup of an item in a session is the true original.
     param([Parameter(Mandatory)][hashtable]$Entry)

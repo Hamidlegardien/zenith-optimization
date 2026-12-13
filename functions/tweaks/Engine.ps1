@@ -85,8 +85,8 @@ function Get-ZTweakState {
         if ($svc) { $checks.Add($svc.StartType.ToString() -eq $s.startupType) }
     }
     foreach ($t in Get-ZTweakItem $Tweak 'scheduledTasks') {
-        $task = Get-ZScheduledTask $t.path
-        if ($task) { $checks.Add(($task.State -eq 'Disabled') -eq ($t.state -eq 'Disabled')) }
+        $disabled = Test-ZTaskDisabled $t.path
+        if ($null -ne $disabled) { $checks.Add($disabled -eq ($t.state -eq 'Disabled')) }
     }
     if ($checks.Count -eq 0) { return 'Unknown' }
     $n = @($checks | Where-Object { $_ }).Count

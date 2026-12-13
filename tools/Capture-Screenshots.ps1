@@ -15,12 +15,19 @@ $script:ZInstalledAppx = @('king.com.CandyCrushSaga', 'Clipchamp.Clipchamp', 'Mi
 $script:ZFeatureStates = @{}
 $script:ZLicense = [pscustomobject]@{ Edition = 'Professional'; Channel = 'Retail'; Status = 1; PartialKey = 'XXXXX'; HasOemKey = $false; OemKeyMask = '' }
 Set-ZSetting 'theme' $Theme
+# App icons: fetched once into a reusable temp cache so the Applications screenshot shows them.
+$script:ZIconDir = Join-Path ([IO.Path]::GetTempPath()) 'zenith-icon-cache'
+New-Item -ItemType Directory -Path $script:ZIconDir -Force | Out-Null
+$null = Save-ZAppIcon
 $w = New-ZMainWindow
 $w.WindowStartupLocation = 'Manual'; $w.Left = -20000; $w.Top = 0; $w.ShowInTaskbar = $false
 $w.Show()
 foreach ($page in 'home', 'apps', 'tweaks', 'debloat', 'performance', 'network', 'office', 'profiles') {
     if ($page -eq 'tweaks') { Set-ZMode 'advanced' } elseif ($page -eq 'debloat') { Set-ZMode 'basic' }
     Select-ZNav $page
+    # Skip the page fade-in, or the capture is taken while the page is still transparent.
+    $ph = $script:ZControls.PageHost
+    $ph.BeginAnimation([Windows.UIElement]::OpacityProperty, $null); $ph.Opacity = 1; $ph.RenderTransform = $null
     $w.UpdateLayout()
     $w.Dispatcher.Invoke([Action] {}, [Windows.Threading.DispatcherPriority]::Background)
     $content = $w.Content   # client area only, without the window frame

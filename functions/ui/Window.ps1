@@ -51,8 +51,10 @@ function Show-ZPage {
     $script:ZAppsPage = $null
     $script:ZDebloatPage = $null
     $script:ZControls.PageTitle.Text = Get-ZString "nav.$Id"
-    $xaml = Get-ZResource "xaml/pages/$Id.xaml" -Optional
-    if ($xaml) {
+    $page = if ($Id -eq 'apps') { Restore-ZAppsPage }   # reused as is when nothing it shows has changed
+    $xaml = if (-not $page) { Get-ZResource "xaml/pages/$Id.xaml" -Optional }
+    if ($page) { Write-Verbose "Reusing page $Id" }
+    elseif ($xaml) {
         $page = [Windows.Markup.XamlReader]::Parse($xaml)
         Update-ZText $page
         $init = Get-Command "Initialize-Z$($Id)Page" -ErrorAction SilentlyContinue
@@ -64,6 +66,14 @@ function Show-ZPage {
         $page.SetResourceReference([Windows.Controls.TextBlock]::ForegroundProperty, 'TextMuted')
     }
     $script:ZControls.PageHost.Content = $page
+    # Short fade + rise so a page change reads as one clear step.
+    $host_ = $script:ZControls.PageHost
+    $ease = [Windows.Media.Animation.CubicEase]::new(); $ease.EasingMode = 'EaseOut'
+    $fade = [Windows.Media.Animation.DoubleAnimation]::new(0, 1, [TimeSpan]::FromMilliseconds(180)); $fade.EasingFunction = $ease
+    $host_.BeginAnimation([Windows.UIElement]::OpacityProperty, $fade)
+    $move = [Windows.Media.TranslateTransform]::new(); $host_.RenderTransform = $move
+    $rise = [Windows.Media.Animation.DoubleAnimation]::new(8, 0, [TimeSpan]::FromMilliseconds(180)); $rise.EasingFunction = $ease
+    $move.BeginAnimation([Windows.Media.TranslateTransform]::YProperty, $rise)
 }
 
 function Invoke-ZSearch {
@@ -167,6 +177,14 @@ function Set-ZShellIdentity {
 function Show-ZMainWindow {
     $w = New-ZMainWindow
     try { Set-ZShellIdentity -HideConsole $true } catch { Write-ZLog "Taskbar identity not set: $_" -Level WARN }
+    # Windows' network modules take ~1.5 s to load the first time: do it while the user reads the home page,
+    # not when they open Network / Performance.
+    $w.Add_ContentRendered({
+            $w.Dispatcher.BeginInvoke([Action]{
+                    $ProgressPreference = 'SilentlyContinue'
+                    Import-Module NetAdapter, DnsClient, NetTCPIP -ErrorAction SilentlyContinue
+                }, [Windows.Threading.DispatcherPriority]::ApplicationIdle) | Out-Null
+        })
     try { $w.ShowDialog() | Out-Null }
     finally { try { Set-ZShellIdentity -HideConsole $false } catch { Write-Verbose 'console already visible' } }
 }
