@@ -2,6 +2,26 @@
 
 <p align="center"><b>Windows, à son meilleur niveau.</b></p>
 
+<p align="center">
+  <a href="https://github.com/Hamidlegardien/zenith-optimization/releases/latest"><img alt="Version" src="https://img.shields.io/github/v/release/Hamidlegardien/zenith-optimization?style=for-the-badge&label=Version&color=8b5cf6"></a>
+  <a href="https://github.com/Hamidlegardien/zenith-optimization/releases"><img alt="Téléchargements" src="https://img.shields.io/github/downloads/Hamidlegardien/zenith-optimization/total?style=for-the-badge&logo=github&label=T%C3%A9l%C3%A9chargements&color=22d3ee"></a>
+  <a href="https://github.com/Hamidlegardien/zenith-optimization/stargazers"><img alt="Étoiles" src="https://img.shields.io/github/stars/Hamidlegardien/zenith-optimization?style=for-the-badge&logo=github&label=%C3%89toiles&color=f5c518"></a>
+  <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/Licence-MIT-22c55e?style=for-the-badge"></a>
+  <a href="https://github.com/Hamidlegardien/zenith-optimization/commits"><img alt="Dernier commit" src="https://img.shields.io/github/last-commit/Hamidlegardien/zenith-optimization?style=for-the-badge&label=Dernier%20commit&color=64748b"></a>
+</p>
+
+<p align="center">
+  <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white">
+  <img alt="PowerShell" src="https://img.shields.io/badge/PowerShell-WPF-5391FE?style=for-the-badge&logo=powershell&logoColor=white">
+  <img alt="FR · EN · AR" src="https://img.shields.io/badge/Langues-FR%20%C2%B7%20EN%20%C2%B7%20AR-f59e0b?style=for-the-badge">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Hamidlegardien/zenith-optimization/releases/latest"><b>Télécharger</b></a> ·
+  <a href="CHANGELOG.md"><b>Nouveautés</b></a> ·
+  <a href="https://github.com/Hamidlegardien/zenith-optimization/issues"><b>Signaler un bug</b></a>
+</p>
+
 Zenith Optimization est un utilitaire d'optimisation pour **Windows 10 22H2** et **Windows 11 23H2 / 24H2 / 25H2** : installation d'applications, debloat, confidentialité, performance, réseau, Windows Update, Office officiel, outils de réparation… avec **un vrai système d'annulation**. Interface en français, anglais et arabe (de droite à gauche).
 
 ![Accueil](docs/screenshots/home.png)
@@ -123,3 +143,13 @@ config/               Données JSON et traductions
 ## Crédits
 
 Voir [CREDITS.md](CREDITS.md). Licence : [MIT](LICENSE).
+
+---
+
+<div align="center">
+
+<sub>⭐ Si le projet te plaît, laisse une étoile sur GitHub !</sub>
+
+<sub>Développé par <a href="https://github.com/Hamidlegardien">Hamid</a></sub>
+
+</div>
